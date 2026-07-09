@@ -1,26 +1,280 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  ════════════════════════════════════════════════════════════════════════
+  TALLY — design system tokens
+  A graded edit-bay canvas where real footage is the surface and one live
+  broadcast tally light is the page's nervous system. One bold red signal;
+  everything else quiet. (Locked spec: DESIGN-SPEC.json)
+  ════════════════════════════════════════════════════════════════════════
+*/
+
+@theme {
+  /* ── palette ── */
+  --color-bg: #0b0c0e; /* graded near-black master-monitor off-state */
+  --color-surface: #15171a; /* rack-card / metadata panel */
+  --color-surface-2: #1e2125; /* hover/active lift (+1 luminance step) */
+  --color-ink: #eae7df; /* warm broadcast white, never clinical #fff */
+  --color-ink-muted: #8a8f98; /* metadata, timecode, EDL credits */
+  --color-tally: #ff2d2d; /* THE SIGNAL — broadcast tally/ON-AIR red */
+  --color-phosphor: #6fe7b7; /* counter digits while rolling only */
+  --color-maxx: #f4b400; /* JK Maxx amber — exactly once in the document */
+  --color-hairline: #2a2e34; /* brackets, splice seams, 1px borders */
+
+  /* ── named eases (motion is choreographed like a cut) ── */
+  --ease-cut: cubic-bezier(0.4, 0, 1, 1); /* hard cut — 90ms state flips */
+  --ease-held: cubic-bezier(0.16, 1, 0.3, 1); /* expo-out — 650ms reveals */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-clash), "Clash Display", system-ui, sans-serif;
+  --font-body: var(--font-supreme), system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, "JetBrains Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
+/*
+  ── layout variables ──
+  Left timecode spine is a fixed rail; SMPTE safe margins are the gutter system.
+*/
+:root {
+  --spine-w: 64px; /* timecode spine rail */
+  --safe-x: clamp(1.25rem, 5vw, 4rem); /* title-safe horizontal inset */
+  --page-progress: 0; /* 0→1, set by the spine on scroll */
+  --letterbox: 8vh; /* hero letterbox bars */
+
+  --z-spine: 40;
+  --z-chrome: 50;
+  --z-grain: 60;
+  --z-cursor: 70;
+  --z-lightbox: 80;
+  --z-intro: 90;
+}
+
+@media (max-width: 767px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --spine-w: 40px;
+  }
+}
+@media (max-width: 479px) {
+  :root {
+    --spine-w: 0px; /* collapses to a 3px top progress line */
   }
 }
 
+/* ════════════════════════════ base ════════════════════════════ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--color-surface-2) var(--color-bg);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Lenis smooth-scroll helper styles (added inline to avoid a package-CSS import). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+::selection {
+  background: var(--color-tally);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink-muted);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+/* a custom cursor takes over on fine pointers; hide native over playable media */
+.cursor-none,
+.cursor-none * {
+  cursor: none;
+}
+
+/* Fine-pointer-only enhancements — dropped on touch (imperceptible there,
+   and the grain's full-screen blend layer is a real compositing cost). */
+@media (pointer: coarse) {
+  .tally-cursor,
+  .grain,
+  .hero-scroll-cue {
+    display: none;
+  }
+}
+
+a,
+button {
+  color: inherit;
+}
+
+/* ════════════════════════ typography helpers ════════════════════════ */
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* slate / EDL metadata label */
+.slate-label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-muted);
+}
+
+/* ════════════════════════ layout helpers ════════════════════════ */
+
+/* horizontal title-safe inset used as the gutter system */
+.safe-x {
+  padding-left: max(var(--safe-x), env(safe-area-inset-left));
+  padding-right: max(var(--safe-x), env(safe-area-inset-right));
+}
+
+/* main content sits to the right of the timecode spine (+ landscape notch) */
+.spine-offset {
+  margin-left: calc(var(--spine-w) + env(safe-area-inset-left));
+}
+
+/* ════════════════════════ signature: the tally ════════════════════════ */
+
+/* breathing REC/ON-AIR dot — slow shutter cadence, never a hard binary blink */
+@keyframes tally-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.tally-dot {
+  border-radius: 9999px;
+  background: var(--color-tally);
+  box-shadow: 0 0 0 0 rgba(255, 45, 45, 0.45);
+}
+
+.tally-dot--breathing {
+  animation: tally-breathe 1.2s var(--ease-held) infinite;
+}
+
+/* armed: solid, locked to full opacity (set by the counter roll) */
+.tally-dot--armed {
+  animation: none;
+  opacity: 1;
+  box-shadow: 0 0 14px 1px rgba(255, 45, 45, 0.55);
+}
+
+/* spine playhead — vertical position locked to scroll progress */
+.spine-playhead {
+  top: calc(var(--page-progress) * 100%);
+}
+
+/* ════════════════════════ marquee (client/brand ticker) ════════════════════════ */
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee-x linear infinite;
+}
+
+.marquee-track--reverse {
+  animation-direction: reverse;
+}
+
+/* ════════════════════════ reveals ════════════════════════ */
+
+/* line clip-mask reveal for headings (staggered via inline delay) */
+@keyframes line-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Above-the-fold reveal that runs on first paint with NO JS dependency — keeps
+   LCP fast on throttled mobile (the JS-driven reveals are for below-the-fold). */
+.rise-on-load {
+  display: block;
+  animation: line-rise 0.8s var(--ease-held) both;
+}
+
+/* ════════════════════════ texture ════════════════════════ */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-grain);
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+/* ════════════════════════ reduced motion — hard off-switch ════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* the tally tag is shown solid ON AIR, never breathing */
+  .tally-dot--breathing {
+    animation: none;
+    opacity: 1;
+  }
+
+  .grain,
+  .tally-cursor {
+    display: none;
+  }
 }

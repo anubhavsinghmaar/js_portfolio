@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anubhavsinghmaar.github.io/js_portfolio/sitemap.xml

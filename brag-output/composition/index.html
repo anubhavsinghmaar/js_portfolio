@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Clash Display";
+        src: url("assets/fonts/ClashDisplay-Variable.woff2") format("woff2");
+        font-weight: 200 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("assets/fonts/JetBrainsMono-500.woff2") format("woff2");
+        font-weight: 500;
+        font-display: block;
+      }
+      :root {
+        --bg: #0b0c0e;
+        --surface: #15171a;
+        --ink: #eae7df;
+        --muted: #8a8f98;
+        --tally: #ff2d2d;
+        --phosphor: #6fe7b7;
+        --hairline: #2a2e34;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0c0e; }
+      body { font-family: "JetBrains Mono", monospace; color: var(--ink); }
+
+      .display { font-family: "Clash Display", sans-serif; letter-spacing: -0.01em; }
+      .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+      .label {
+        font-family: "JetBrains Mono", monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      /* ---- persistent chrome ---- */
+      .fill { position: absolute; inset: 0; }
+      #base-bg { background: var(--bg); }
+      .grain {
+        position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 240px 240px;
+      }
+      .lb { position: absolute; left: 0; right: 0; height: 78px; background: var(--bg); }
+
+      #spine {
+        position: absolute; left: 0; top: 0; bottom: 0; width: 76px;
+        border-right: 1px solid var(--hairline);
+      }
+      #spine .tc-label { position: absolute; top: 92px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: 0.14em; color: var(--muted); }
+      #spine .rail { position: absolute; left: 50%; top: 110px; bottom: 110px; width: 1px; background: var(--hairline); transform: translateX(-0.5px); }
+      #tc {
+        position: absolute; left: 50%; top: 132px; transform: translateX(-50%);
+        writing-mode: vertical-rl; font-size: 15px; letter-spacing: 0.08em; color: var(--muted);
+      }
+      #playhead { position: absolute; left: 0; right: 0; top: 110px; height: 0; }
+      #playhead .line { display: block; height: 1px; width: 100%; background: var(--tally); }
+      #playhead .dot { position: absolute; left: 50%; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--tally); box-shadow: 0 0 9px rgba(255,45,45,.7); }
+
+      #tally { position: absolute; top: 110px; right: 64px; display: flex; align-items: center; gap: 12px; }
+      #tally-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--tally); box-shadow: 0 0 14px rgba(255,45,45,.55); }
+      #tally .on { font-size: 16px; letter-spacing: 0.18em; font-weight: 500; color: var(--ink); }
+
+      /* ---- scenes ---- */
+      .scene { position: absolute; inset: 0; }
+      .safe { position: absolute; left: 150px; right: 120px; }
+
+      /* scene 1 */
+      .s1-wrap { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 26px; }
+      .s1-rec { display: flex; align-items: center; gap: 12px; font-size: 17px; letter-spacing: 0.22em; color: var(--ink); font-weight: 500; }
+      .s1-rec .d { width: 11px; height: 11px; border-radius: 50%; background: var(--tally); box-shadow: 0 0 12px rgba(255,45,45,.6); }
+      #s1-line { width: 360px; height: 1px; background: var(--tally); transform: scaleX(0); }
+      .s1-cap { font-size: 18px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+
+      /* scene 2 — claim */
+      .claim { position: absolute; left: 150px; bottom: 250px; }
+      .mask { overflow: hidden; padding: 0.14em 0 0.12em; }
+      .claim .line { display: block; font-size: 132px; line-height: 1.06; font-weight: 480; color: var(--ink); }
+      #watched { font-weight: 480; display: inline-block; }
+      .claim .sub { margin-top: 34px; font-size: 19px; letter-spacing: 0.13em; color: var(--muted); text-transform: uppercase; }
+
+      /* scene 3 — metrics */
+      .metrics { position: absolute; left: 150px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 40px; }
+      .metric { display: flex; align-items: center; gap: 26px; }
+      .metric .arm { width: 13px; height: 13px; border-radius: 50%; background: var(--tally); box-shadow: 0 0 12px rgba(255,45,45,.6); flex: 0 0 auto; }
+      .metric .col { display: flex; flex-direction: column; gap: 20px; }
+      .metric .num { font-size: 92px; line-height: 0.9; font-weight: 500; color: var(--ink); }
+      .metric .slate { font-size: 18px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+
+      /* scene 4 — clients */
+      .roster { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 40px; }
+      .roster .ey { font-size: 16px; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
+      .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 56px; max-width: 1300px; }
+      .cname { font-size: 50px; font-weight: 500; color: var(--ink); }
+
+      /* scene 5 — signoff */
+      .signoff { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 30px; }
+      #js-mark { width: 138px; height: 138px; background: url("assets/js-mark.png") center / contain no-repeat; }
+      .tag { font-size: 40px; font-weight: 500; color: var(--ink); }
+      .sub2 { font-size: 17px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="20.2" data-fps="30" style="position: relative; width: 1920px; height: 1080px; overflow: hidden;">
+
+      <!-- base background + texture (persistent) -->
+      <div id="base-bg" class="clip fill" data-start="0" data-duration="20.2" data-track-index="0">
+        <div class="grain"></div>
+      </div>
+
+      <!-- scenes -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="3.2" data-track-index="1">
+        <div class="s1-wrap">
+          <div id="s1-rec" class="s1-rec"><span class="d"></span> REC</div>
+          <div id="s1-line"></div>
+          <div id="s1-cap" class="s1-cap">Jahanvi Sharma — Production Slate</div>
+        </div>
+      </div>
+
+      <div id="s2" class="clip scene" data-start="3.2" data-duration="4.2" data-track-index="2">
+        <div class="claim">
+          <div class="mask" data-layout-allow-overflow><span id="s2-l1" class="line display">Brand stories,</span></div>
+          <div class="mask" data-layout-allow-overflow><span id="s2-l2" class="line display">built to be <span id="watched">watched.</span></span></div>
+          <div id="s2-sub" class="sub mono">Jahanvi Sharma · Production Head — 18.5 Creative Solutions</div>
+        </div>
+      </div>
+
+      <div id="s3" class="clip scene" data-start="7.4" data-duration="6.0" data-track-index="3">
+        <div class="metrics">
+          <div id="m1" class="metric">
+            <span class="arm"></span>
+            <span class="col"><span id="m1n" class="num mono">0M+</span><span class="slate">JK Super Podcast · organic views</span></span>
+          </div>
+          <div id="m2" class="metric">
+            <span class="arm"></span>
+            <span class="col"><span id="m2n" class="num display">Silver</span><span class="slate">JioHotstar Re.Imagine Awards</span></span>
+          </div>
+          <div id="m3" class="metric">
+            <span class="arm"></span>
+            <span class="col"><span id="m3n" class="num mono">0M+</span><span class="slate">Number · accounts reached / 90 days</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="s4" class="clip scene" data-start="13.4" data-duration="3.4" data-track-index="4">
+        <div class="roster">
+          <div id="s4-ey" class="ey">Selected clients</div>
+          <div class="names">
+            <span class="cname display">JK Super Cement</span>
+            <span class="cname display">JK Maxx Paints</span>
+            <span class="cname display">Lucknow Super Giants</span>
+            <span class="cname display">JioHotstar</span>
+            <span class="cname display">Akshay Kumar</span>
+            <span class="cname display">Flipkart</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="s5" class="clip scene" data-start="16.8" data-duration="3.4" data-track-index="5">
+        <div class="signoff">
+          <div id="js-mark"></div>
+          <div id="s5-tag" class="tag display">Brand stories, built to be watched.</div>
+          <div id="s5-sub" class="sub2 mono">Production Head · 18.5 Creative Solutions</div>
+        </div>
+      </div>
+
+      <!-- persistent chrome on top -->
+      <div id="spine" class="clip" data-start="0" data-duration="20.2" data-track-index="6">
+        <div class="tc-label">TC</div>
+        <div class="rail"></div>
+        <span id="tc" class="mono">00:00:00:00</span>
+        <div id="playhead"><span class="line"></span><span class="dot"></span></div>
+      </div>
+
+      <div id="tally" class="clip" data-start="0" data-duration="20.2" data-track-index="7">
+        <span id="tally-dot"></span><span class="on">On Air</span>
+      </div>
+
+      <div id="letterbox" class="clip" data-start="0" data-duration="20.2" data-track-index="8">
+        <div class="lb" style="top: 0"></div>
+        <div class="lb" style="bottom: 0"></div>
+      </div>
+
+      <!-- audio -->
+      <audio id="bgm" src="assets/music/bed.mp3" data-start="0" data-duration="20.2" data-track-index="20" data-volume="0.5"></audio>
+      <audio id="sfx-tally1" src="assets/sfx/bong.ogg" data-start="0.5" data-duration="0.4" data-track-index="21" data-volume="0.5"></audio>
+      <audio id="sfx-claim" src="assets/sfx/soft0.ogg" data-start="3.55" data-duration="0.3" data-track-index="22" data-volume="0.42"></audio>
+      <audio id="sfx-arm1" src="assets/sfx/soft1.ogg" data-start="7.85" data-duration="0.3" data-track-index="23" data-volume="0.42"></audio>
+      <audio id="sfx-arm2" src="assets/sfx/soft1.ogg" data-start="9.6" data-duration="0.3" data-track-index="24" data-volume="0.42"></audio>
+      <audio id="sfx-arm3" src="assets/sfx/soft1.ogg" data-start="11.4" data-duration="0.3" data-track-index="25" data-volume="0.42"></audio>
+      <audio id="sfx-roster" src="assets/sfx/soft4.ogg" data-start="13.6" data-duration="0.3" data-track-index="26" data-volume="0.4"></audio>
+      <audio id="sfx-logo" src="assets/sfx/bell.ogg" data-start="17.0" data-duration="1.6" data-track-index="27" data-volume="0.5"></audio>
+      <audio id="sfx-tally2" src="assets/sfx/bong.ogg" data-start="18.4" data-duration="0.4" data-track-index="28" data-volume="0.4"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const HELD = "expo.out";
+
+      /* ----- persistent chrome ----- */
+      // timecode roll (film 24fps style) across the whole piece
+      const TCO = { f: 0 };
+      const pad = (n) => String(n).padStart(2, "0");
+      const fmtTC = (fr) => {
+        fr = Math.round(fr);
+        const F = 24, ff = fr % F, ts = Math.floor(fr / F);
+        return `${pad(Math.floor(ts / 3600))}:${pad(Math.floor(ts / 60) % 60)}:${pad(ts % 60)}:${pad(ff)}`;
+      };
+      tl.to(TCO, { f: Math.round(20.2 * 24), duration: 20.2, ease: "none",
+        onUpdate: () => { $("#tc").textContent = fmtTC(TCO.f); } }, 0);
+
+      // playhead travels down the spine rail
+      tl.to("#playhead", { y: 860, duration: 20.2, ease: "none" }, 0);
+
+      // tally dot breathing (finite)
+      tl.to("#tally-dot", { opacity: 0.42, duration: 0.9, yoyo: true, repeat: 10, ease: "sine.inOut" }, 0);
+      // final solid pulse at the sign-off
+      tl.to("#tally-dot", { opacity: 1, scale: 1.25, duration: 0.22, yoyo: true, repeat: 1, ease: "power3.out" }, 18.4);
+
+      /* ----- scene 1: cold open ----- */
+      tl.from("#s1-rec", { opacity: 0, y: 12, duration: 0.5, ease: HELD }, 0.5);
+      tl.fromTo("#s1-line", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.out", transformOrigin: "50% 50%" }, 0.7);
+      tl.from("#s1-cap", { opacity: 0, y: 12, duration: 0.55, ease: HELD }, 1.0);
+
+      /* ----- scene 2: claim ----- */
+      tl.from("#s2-l1", { yPercent: 110, duration: 0.7, ease: HELD }, 3.55);
+      tl.from("#s2-l2", { yPercent: 110, duration: 0.7, ease: HELD }, 3.72);
+      tl.to("#watched", { fontWeight: 680, duration: 0.7, ease: "power2.out" }, 4.55);
+      tl.from("#s2-sub", { opacity: 0, y: 14, duration: 0.55, ease: HELD }, 4.7);
+
+      /* ----- scene 3: metrics arm one by one ----- */
+      const arm = (rowSel, dotSel, t) => {
+        tl.from(rowSel, { opacity: 0, x: -26, duration: 0.5, ease: HELD }, t);
+        tl.from(dotSel, { opacity: 0, scale: 0, duration: 0.3, ease: "power3.out" }, t + 0.08);
+      };
+      // m1 — 80M+
+      arm("#m1", "#m1 .arm", 7.65);
+      const C1 = { v: 0 };
+      tl.to(C1, { v: 80, duration: 1.0, ease: "power2.out",
+        onUpdate: () => { $("#m1n").textContent = Math.round(C1.v) + "M+"; } }, 7.8);
+      tl.fromTo("#m1n", { color: "#6fe7b7" }, { color: "#eae7df", duration: 0.5, ease: "none" }, 8.7);
+      // m2 — Silver
+      arm("#m2", "#m2 .arm", 9.5);
+      tl.fromTo("#m2n", { color: "#6fe7b7" }, { color: "#eae7df", duration: 0.6, ease: "none" }, 9.7);
+      // m3 — 8.6M+
+      arm("#m3", "#m3 .arm", 11.35);
+      const C3 = { v: 0 };
+      tl.to(C3, { v: 8.6, duration: 1.0, ease: "power2.out",
+        onUpdate: () => { $("#m3n").textContent = C3.v.toFixed(1) + "M+"; } }, 11.5);
+      tl.fromTo("#m3n", { color: "#6fe7b7" }, { color: "#eae7df", duration: 0.5, ease: "none" }, 12.4);
+
+      /* ----- scene 4: client roster ----- */
+      tl.from("#s4-ey", { opacity: 0, y: 10, duration: 0.45, ease: HELD }, 13.55);
+      tl.from(".cname", { opacity: 0, y: 20, duration: 0.5, ease: HELD, stagger: 0.1 }, 13.75);
+
+      /* ----- scene 5: sign-off ----- */
+      tl.from("#js-mark", { opacity: 0, scale: 0.82, duration: 0.7, ease: HELD }, 17.0);
+      tl.from("#s5-tag", { opacity: 0, y: 16, duration: 0.6, ease: HELD }, 17.75);
+      tl.from("#s5-sub", { opacity: 0, y: 12, duration: 0.55, ease: HELD }, 18.15);
+
+      /* ----- music fade under the sign-off ----- */
+      tl.to("#bgm", { volume: 0, duration: 1.5, ease: "none" }, 18.6);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
