@@ -1,4 +1,4 @@
-# Netlify config — the site is a fully static export (Next `output: "export"`),
+# Netlify config - the site is a fully static export (Next `output: "export"`),
 # so it deploys as plain static files (no Next runtime needed).
 
 [build]

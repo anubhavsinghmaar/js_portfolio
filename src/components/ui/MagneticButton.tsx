@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * A button/link that leans toward the cursor on hover. Used sparingly (the
- * contact CTA). No magnetism under reduced motion or on coarse pointers — it
+ * contact CTA). No magnetism under reduced motion or on coarse pointers - it
  * simply behaves as a normal control.
  */
 export function MagneticButton({

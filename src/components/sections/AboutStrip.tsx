@@ -5,14 +5,14 @@ import { Section, Eyebrow, FrameBrackets } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
 
 /**
- * Blueprint §1 block 6 — about strip. Portrait photo (4:5) left, three lines
+ * Blueprint §1 block 6 - about strip. Portrait photo (4:5) left, three lines
  * of copy right, link to About.
  */
 export function AboutStrip() {
   return (
     <Section className="py-20 sm:py-24" aria-label="About Jahanvi">
       <header className="mb-10">
-        <Eyebrow index="04">About</Eyebrow>
+        <Eyebrow index="03">About</Eyebrow>
       </header>
 
       <div className="grid items-start gap-x-12 gap-y-10 md:grid-cols-12">
@@ -24,7 +24,7 @@ export function AboutStrip() {
             {/* eslint-disable-next-line @next/next/no-img-element -- static export; below-the-fold, lazy, fixed dimensions */}
             <img
               src={asset("/media/portrait.jpg")}
-              alt={`${site.name} — ${site.role}`}
+              alt={`${site.name} · ${site.role}`}
               width={843}
               height={1006}
               loading="lazy"

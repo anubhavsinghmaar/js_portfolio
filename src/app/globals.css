@@ -2,11 +2,11 @@
 
 /*
   ════════════════════════════════════════════════════════════════════════
-  TALLY / DAYLIGHT — design system tokens
+  TALLY / DAYLIGHT - design system tokens
   The same edit-bay design language, re-graded light: a warm paper canvas,
   near-black ink, ONE broadcast tally signal, and soft pastel washes standing
   in for footage. "The bay with the house lights on."
-  (Original dark spec: DESIGN-SPEC.json — typography, motion, and the tally
+  (Original dark spec: DESIGN-SPEC.json - typography, motion, and the tally
   signature carry over unchanged.)
   ════════════════════════════════════════════════════════════════════════
 */
@@ -18,9 +18,9 @@
   --color-surface-2: #efeae2; /* hover/active lift (paper, one step deeper) */
   --color-ink: #1e1f23; /* near-black ink */
   --color-ink-muted: #6b7078; /* metadata, timecode, secondary labels */
-  --color-tally: #e01e26; /* THE SIGNAL — broadcast tally red, deepened for light bg */
+  --color-tally: #e01e26; /* THE SIGNAL - broadcast tally red, deepened for light bg */
   --color-phosphor: #0f7b5a; /* counter digits while rolling (deep signal green) */
-  --color-maxx: #d99800; /* JK Maxx amber — exactly once per document */
+  --color-maxx: #d99800; /* JK Maxx amber - exactly once per document */
   --color-hairline: #e3ded4; /* brackets, splice seams, 1px borders */
 
   /* ── pastel washes (footage stand-ins only) ── */
@@ -29,8 +29,8 @@
   --color-wash-powder: #e1e8f2;
 
   /* ── named eases (motion is choreographed like a cut) ── */
-  --ease-cut: cubic-bezier(0.4, 0, 1, 1); /* hard cut — 90ms state flips */
-  --ease-held: cubic-bezier(0.16, 1, 0.3, 1); /* expo-out — 650ms reveals */
+  --ease-cut: cubic-bezier(0.4, 0, 1, 1); /* hard cut - 90ms state flips */
+  --ease-held: cubic-bezier(0.16, 1, 0.3, 1); /* expo-out - 650ms reveals */
 }
 
 @theme inline {
@@ -41,37 +41,19 @@
 
 /*
   ── layout variables ──
-  Left timecode spine is a fixed rail; SMPTE safe margins are the gutter system.
+  SMPTE-style safe margins are the gutter system.
 */
 :root {
-  --spine-w: 64px;
   --safe-x: clamp(1.25rem, 5vw, 4rem);
-  --page-progress: 0;
   --letterbox: 8vh;
 
   /* ink for text sitting on real footage (hero/footer bands stay filmic) */
   --on-footage: #f6f3ee;
 
-  --z-spine: 40;
   --z-chrome: 50;
   --z-grain: 60;
   --z-lightbox: 80;
   --z-intro: 90;
-  /* The custom cursor replaces the native pointer (html.cursor-none), so it
-     must sit above EVERYTHING — including the menu sheet and the intro —
-     or the user is left with no visible pointer over those surfaces. */
-  --z-cursor: 100;
-}
-
-@media (max-width: 767px) {
-  :root {
-    --spine-w: 40px;
-  }
-}
-@media (max-width: 479px) {
-  :root {
-    --spine-w: 0px;
-  }
 }
 
 /* ════════════════════════════ base ════════════════════════════ */
@@ -124,21 +106,15 @@ html.lenis body {
   border-radius: 1px;
 }
 
-.cursor-none,
-.cursor-none * {
-  cursor: none;
-}
-
-/* Fine-pointer-only enhancements — dropped on touch. */
+/* Fine-pointer-only enhancements - dropped on touch. */
 @media (pointer: coarse) {
-  .tally-cursor,
   .grain,
   .hero-scroll-cue {
     display: none;
   }
 }
 
-/* Layered so Tailwind color utilities (e.g. `text-ink`) can override it —
+/* Layered so Tailwind color utilities (e.g. `text-ink`) can override it -
    unlayered rules would silently beat every utility class. */
 @layer base {
   a,
@@ -180,10 +156,6 @@ html.lenis body {
   padding-right: max(var(--safe-x), env(safe-area-inset-right));
 }
 
-.spine-offset {
-  margin-left: calc(var(--spine-w) + env(safe-area-inset-left));
-}
-
 /* ════════════════════════ signature: the tally ════════════════════════ */
 
 @keyframes tally-breathe {
@@ -210,10 +182,6 @@ html.lenis body {
   animation: none;
   opacity: 1;
   box-shadow: 0 0 14px 1px rgba(224, 30, 38, 0.45);
-}
-
-.spine-playhead {
-  top: calc(var(--page-progress) * 100%);
 }
 
 /* ════════════════════════ pastel washes ════════════════════════ */
@@ -309,7 +277,7 @@ html.lenis body {
   mix-blend-mode: multiply;
 }
 
-/* ════════════════════════ reduced motion — hard off-switch ════════════════════════ */
+/* ════════════════════════ reduced motion - hard off-switch ════════════════════════ */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -326,8 +294,7 @@ html.lenis body {
     opacity: 1;
   }
 
-  .grain,
-  .tally-cursor {
+  .grain {
     display: none;
   }
 }

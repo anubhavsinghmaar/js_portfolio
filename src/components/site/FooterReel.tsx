@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 /**
- * Footer background reel — a quiet closing band that bookends the hero.
+ * Footer background reel - a quiet closing band that bookends the hero.
  *
  * Lazy by design: the clip only loads + plays once the footer nears the
  * viewport (IntersectionObserver, 500px rootMargin), so it costs nothing on
  * first load. Mobile-safe autoplay (muted + playsInline + autoPlay) for iOS
  * Safari and Android Chrome. Under reduced motion it renders the static poster
- * only — no video, no autoplay.
+ * only - no video, no autoplay.
  */
 export function FooterReel({
   mp4,
@@ -80,7 +80,7 @@ export function FooterReel({
         />
       )}
 
-      {/* legibility scrim — darkest toward the bottom where the credits sit */}
+      {/* legibility scrim - darkest toward the bottom where the credits sit */}
       <div
         className="absolute inset-0"
         style={{

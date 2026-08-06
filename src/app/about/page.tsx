@@ -9,12 +9,12 @@ import { Reveal } from "@/components/ui/reveal";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Jahanvi Sharma — creative producer and content lead. Production Head at 18.5 Creative Solutions; before that, brand and social marketing across HoppUp, Vera / CGAPP, and Fashion TV India.",
+    "Jahanvi Sharma, creative producer and content lead. Production Head at 18.5 Creative Solutions; before that, brand and social marketing across HoppUp, Vera / CGAPP, and Fashion TV India.",
   alternates: { canonical: "/about" },
 };
 
 /**
- * Blueprint §8 — About. Intro (portrait 4:5 left, 3-paragraph bio right) →
+ * Blueprint §8 - About. Intro (portrait 4:5 left, 3-paragraph bio right) →
  * experience timeline (four rows, one line each) → "What I work on" chips →
  * education and languages → skills chips → resume download.
  */
@@ -35,7 +35,7 @@ export default function AboutPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- static export; lazy, fixed dimensions */}
                 <img
                   src={asset("/media/portrait.jpg")}
-                  alt={`${site.name} — ${site.role}`}
+                  alt={`${site.name} · ${site.role}`}
                   width={843}
                   height={1006}
                   loading="lazy"
@@ -62,7 +62,7 @@ export default function AboutPage() {
           </div>
         </header>
 
-        {/* 2 · experience — four rows, one line each */}
+        {/* 2 · experience - four rows, one line each */}
         <section className="safe-x border-t border-hairline py-14" aria-label="Experience">
           <Eyebrow className="mb-6">Experience</Eyebrow>
           <ol className="max-w-[72ch]">
@@ -100,7 +100,7 @@ export default function AboutPage() {
           <Eyebrow className="mb-6">Education & languages</Eyebrow>
           <div className="flex max-w-[72ch] flex-col gap-3">
             <p className="text-[1.02rem] leading-relaxed">
-              {site.education.degree} — {site.education.school},{" "}
+              {site.education.degree} · {site.education.school},{" "}
               {site.education.period} · {site.education.note}
             </p>
             <p className="text-[1.02rem] leading-relaxed text-ink-muted">

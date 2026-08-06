@@ -21,7 +21,7 @@ const WASHES: Wash[] = ["rose", "sage", "powder"];
 type Tab = "client" | "craft";
 
 /**
- * Blueprint §2 — the Work page's two doors. Two tabs, By Client default.
+ * Blueprint §2 - the Work page's two doors. Two tabs, By Client default.
  * `/work/#by-craft` deep-links the craft tab (used by the home doors).
  * Both tabs lead to the same project pages. An "all projects" list sits
  * beneath (blueprint: nobody should have to pick a door to see anything).

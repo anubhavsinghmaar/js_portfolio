@@ -38,14 +38,14 @@ export type Craft = {
   name: string;
   /** One line for the craft card, ≤60 chars. */
   line: string;
-  /** First-person statement, 60–80 words. DRAFT — for Jahanvi's rewrite. */
+  /** First-person statement, 60–80 words. DRAFT - for Jahanvi's rewrite. */
   statement: string;
 };
 
 export type Client = {
   slug: ClientSlug;
   name: string;
-  /** Years worked, e.g. "2025 — Present". */
+  /** Years worked, e.g. "2025 - Present". */
   years: string;
   /** One line for the hub header, ≤120 chars. */
   line: string;

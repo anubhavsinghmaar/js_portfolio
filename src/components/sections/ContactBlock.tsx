@@ -5,7 +5,7 @@ import { Reveal, RevealHeading } from "@/components/ui/reveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 /**
- * Blueprint §1 block 7 / §9 — contact. Centred single line above the
+ * Blueprint §1 block 7 / §9 - contact. Centred single line above the
  * details: email, phone, LinkedIn, resume download. No form, no rate
  * enquiry. Reused on the home page and as the /contact screen.
  */
@@ -27,7 +27,9 @@ export function ContactBlock({
       }
     >
       <div className="flex flex-col items-center text-center">
-        <Eyebrow className="mb-8">Contact</Eyebrow>
+        <Eyebrow index={standalone ? undefined : "04"} className="mb-8">
+          Contact
+        </Eyebrow>
 
         <h2 className="font-display max-w-[24ch] text-[clamp(1.9rem,3.8vw,3.4rem)] leading-[1.06]">
           <RevealHeading>{site.contact.headline}</RevealHeading>
@@ -89,7 +91,7 @@ export function ContactBlock({
 
         <Reveal delay={0.26} className="mt-14 w-full border-t border-hairline pt-6">
           <div className="flex justify-center">
-            <Slate items={[`EMAIL ${site.email}`, site.location, site.roleLine]} />
+            <Slate items={[`EMAIL ${site.email}`, site.location]} />
           </div>
         </Reveal>
       </div>

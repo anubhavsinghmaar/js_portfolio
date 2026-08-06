@@ -4,7 +4,7 @@ import { StatCounter } from "@/components/ui/StatCounter";
 import { Reveal } from "@/components/ui/reveal";
 
 /**
- * Blueprint §1 block 2 — the proof bar. Four blocks in a row on desktop,
+ * Blueprint §1 block 2 - the proof bar. Four blocks in a row on desktop,
  * 2×2 on mobile. Big figure above, one short label below. Counters arm the
  * tally as they roll (the site's signature); no cards, just figures on paper
  * separated by hairlines.

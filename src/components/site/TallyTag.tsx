@@ -5,7 +5,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 /**
- * The tally ANCHOR — a small ● ON AIR tag pinned top-right inside the
+ * The tally ANCHOR - a small ● ON AIR tag pinned top-right inside the
  * title-safe margin, present from the first frame. Breathes at a slow shutter
  * cadence; goes solid ("armed") while a metric rolls. The word "ON AIR" is
  * always shown beside the dot, so the signal is never the sole carrier of

@@ -5,7 +5,7 @@ export type Wash = "rose" | "sage" | "powder";
 
 /**
  * The on-brand placeholder for any footage/embed that isn't supplied yet.
- * Never a broken image — a soft pastel "standby" grade: wash fill, a whisper
+ * Never a broken image - a soft pastel "standby" grade: wash fill, a whisper
  * of film-strip lines, viewfinder brackets, an optional play glyph, a
  * broadcast tag, and a mono caption. Leans into the medium instead of
  * apologising for a gap.

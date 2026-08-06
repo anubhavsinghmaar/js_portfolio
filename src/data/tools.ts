@@ -1,11 +1,11 @@
 import type { Tool } from "./types";
 
-// Blueprint §7 — the eleven tools. Articles are Jahanvi's copy, VERBATIM.
+// Blueprint §7 - the eleven tools. Articles are Jahanvi's copy, VERBATIM.
 // Card-front `line` (≤60 chars) is derived from each article.
 // The page intro is a DRAFT (her 50-word intro is pending).
 
 export const toolsIntro =
-  "AI sits inside my production pipeline, not in place of it. These are the eleven tools that actually earn their keep across scripting, post, and delivery — and exactly where each one stops.";
+  "AI sits inside my production pipeline, not in place of it. These are the eleven tools that actually earn their keep across scripting, post, and delivery, and exactly where each one stops.";
 
 export const tools: Tool[] = [
   {

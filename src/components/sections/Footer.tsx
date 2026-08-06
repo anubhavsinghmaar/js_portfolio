@@ -1,4 +1,4 @@
-// Footer — EDL-style end credits over a closing background reel that bookends
+// Footer - EDL-style end credits over a closing background reel that bookends
 // the hero (the page's two filmic bands). Because the credits sit on real
 // footage behind a dark scrim, text in this band uses --on-footage, not the
 // page ink. The reel is a lazy client island (FooterReel); the rest is static.
@@ -86,15 +86,9 @@ export function Footer() {
         </div>
 
         <div
-          className="mt-12 flex items-center justify-between border-t pt-6"
+          className="mt-12 flex items-center justify-end border-t pt-6"
           style={{ borderColor: "color-mix(in oklab, var(--on-footage) 25%, transparent)" }}
         >
-          <span
-            className="slate-label"
-            style={{ color: "color-mix(in oklab, var(--on-footage) 70%, transparent)" }}
-          >
-            {site.roleLine}
-          </span>
           <a
             href="#top"
             className="font-mono text-sm transition-opacity duration-100 hover:opacity-70"

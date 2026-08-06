@@ -7,7 +7,7 @@ import { WorkTabs } from "@/components/work/WorkTabs";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "One project library, two doors — browse Jahanvi Sharma's work by client or by craft: branded IPs, podcasts, campaign films, and creator programmes.",
+    "One project library, two doors. Browse Jahanvi Sharma's work by client or by craft: branded IPs, podcasts, campaign films, and creator programmes.",
   alternates: { canonical: "/work" },
 };
 

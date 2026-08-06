@@ -1,7 +1,7 @@
 import localFont from "next/font/local";
 import { JetBrains_Mono } from "next/font/google";
 
-// Clash Display (Fontshare, free commercial license) — announcements only.
+// Clash Display (Fontshare, free commercial license) - announcements only.
 // Variable file so the single kinetic moment (the word "watched" thickening) is smooth.
 export const fontDisplay = localFont({
   src: "../../public/fonts/ClashDisplay-Variable.woff2",
@@ -12,7 +12,7 @@ export const fontDisplay = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
-// Supreme (Fontshare, free commercial license) — all running copy; keeps the dark warm.
+// Supreme (Fontshare, free commercial license) - all running copy; keeps the dark warm.
 export const fontBody = localFont({
   src: "../../public/fonts/Supreme-Variable.woff2",
   variable: "--font-supreme",
@@ -22,7 +22,7 @@ export const fontBody = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
-// JetBrains Mono (OFL, self-hosted via next/font) — the technical layer:
+// JetBrains Mono (OFL, self-hosted via next/font) - the technical layer:
 // timecodes, view-counts, slate metadata, EDL credits. Tabular by default.
 export const fontMono = JetBrains_Mono({
   subsets: ["latin"],

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-// Blueprint §9 — single screen. One line, then the details. No form.
+// Blueprint §9 - single screen. One line, then the details. No form.
 export default function ContactPage() {
   return (
     <>

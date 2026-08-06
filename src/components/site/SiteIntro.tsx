@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * SITEINTRO — first-visit title card that dissolves into the hero.
+ * SITEINTRO - first-visit title card that dissolves into the hero.
  *
  * Edit-bay cold open: name + role on a black slate, a tiny mono timecode
  * counting up (00:00:00:00 → ~00:00:02:00) to set the bay tone, then a HELD
- * dissolve out into the page. NOT a spinner — it never blocks, never traps.
+ * dissolve out into the page. NOT a spinner - it never blocks, never traps.
  *
  * - sessionStorage-gated ("tally-intro-seen"): once per session, first visit.
  * - Skippable: click anywhere or press any key.
@@ -54,7 +54,7 @@ export function SiteIntro() {
     try {
       seen = sessionStorage.getItem(SEEN_KEY) === "1";
     } catch {
-      // sessionStorage may be unavailable (privacy mode) — treat as unseen,
+      // sessionStorage may be unavailable (privacy mode) - treat as unseen,
       // but the reduced-motion / dismiss paths still no-op gracefully.
     }
 
@@ -138,7 +138,7 @@ export function SiteIntro() {
           exit={{ opacity: 0, scale: 1.015, filter: "blur(1px)" }}
           transition={{ duration: 0.7, ease: HELD }}
         >
-          {/* Skip affordance — mono, top-right corner. */}
+          {/* Skip affordance - mono, top-right corner. */}
           <span className="slate-label pointer-events-none absolute right-[max(var(--safe-x),env(safe-area-inset-right))] top-[max(var(--safe-x),2rem,env(safe-area-inset-top))] text-[10px]">
             Skip
           </span>

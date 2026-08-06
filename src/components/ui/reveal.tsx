@@ -40,7 +40,7 @@ export function Reveal({
   );
 }
 
-/** A single heading line that rises out of a clip-mask — the title-card reveal.
+/** A single heading line that rises out of a clip-mask - the title-card reveal.
  *  Compose several with staggered `delay` for multi-line headings. */
 export function RevealHeading({
   children,
