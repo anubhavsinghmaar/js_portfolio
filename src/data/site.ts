@@ -5,7 +5,7 @@ export const site = {
   firstName: "Jahanvi",
   role: "Production Head",
   company: "18.5 Creative Solutions",
-  roleLine: "Production Head — 18.5 Creative Solutions",
+  roleLine: "Production Head, 18.5 Creative Solutions",
 
   email: "jahanvis.work@gmail.com",
   emailHref: "mailto:jahanvis.work@gmail.com",
@@ -27,13 +27,13 @@ export const site = {
     note: "CGPA 9.0/10",
   },
 
-  /** Blueprint §8 block 4 — verbatim. */
+  /** Blueprint §8 block 4 - verbatim. */
   languages: "Works in Hindi and English.",
 
   meta: {
-    title: "Jahanvi Sharma — Production Head & Branded Content Producer",
+    title: "Jahanvi Sharma, Production Head and Branded Content Producer",
     description:
-      "Jahanvi Sharma is a Production Head and branded-content producer who turns brand ideas into IPs people actually watch — from first script to final cut for JK Super Cement, JK Maxx Paints, and more.",
+      "Jahanvi Sharma is a Production Head and branded-content producer who turns brand ideas into IPs people actually watch, from first script to final cut for JK Super Cement, JK Maxx Paints, and more.",
     // TODO: set to the Netlify production URL (or custom domain) when known.
     url: "https://anubhavsinghmaar.github.io/js_portfolio",
     ogImage: "/og.jpg",
@@ -58,22 +58,22 @@ export const site = {
     ],
   },
 
-  // Section 9.2 of the original deck — verbatim, split into 3 paragraphs
+  // Section 9.2 of the original deck - verbatim, split into 3 paragraphs
   // (blueprint §8 asks for 3 short paragraphs).
   bio: [
     "I'm a creative producer and content lead who turns brand ideas into stories worth watching.",
-    "As Production Head at 18.5 Creative Solutions, I run branded content and digital IPs end to end — from the first script to the final cut — for brands like JK Super Cement and JK Maxx Paints.",
+    "As Production Head at 18.5 Creative Solutions, I run branded content and digital IPs end to end, from the first script to the final cut, for brands like JK Super Cement and JK Maxx Paints.",
     "Before production, I spent years building and scaling brands across social, influencer, and performance marketing. I care about the craft, the numbers, and the way an audience feels when the video ends.",
   ],
 
-  /** Blueprint §1 block 6 — about strip, 3 lines. */
+  /** Blueprint §1 block 6 - about strip, 3 lines. */
   aboutStrip: [
     "I'm a creative producer and content lead who turns brand ideas into stories worth watching.",
     "Production Head at 18.5 Creative Solutions.",
     "Delhi NCR · works in Hindi and English.",
   ],
 
-  /** Blueprint §8 block 3 — verbatim chips. */
+  /** Blueprint §8 block 3 - verbatim chips. */
   whatIWorkOn: [
     "Branded content IPs",
     "Podcasts",
@@ -81,7 +81,7 @@ export const site = {
     "Creator programmes",
   ],
 
-  /** Resume SKILLS line — verbatim chips (blueprint §8 block 5). */
+  /** Resume SKILLS line - verbatim chips (blueprint §8 block 5). */
   skills: [
     "Creative Production",
     "Branded Content IPs",
@@ -101,7 +101,7 @@ export const site = {
     "Adobe Photoshop",
   ],
 
-  /** Blueprint §8 block 2 — the career timeline, one line each, verbatim. */
+  /** Blueprint §8 block 2 - the career timeline, one line each, verbatim. */
   experience: [
     "Production Head, 18.5 Creative Solutions, July 2025 to present",
     "Business Development, Events and Marketing, Vera / CGAPP, May 2024 to July 2025",
@@ -110,11 +110,11 @@ export const site = {
   ],
 
   contact: {
-    // Blueprint §9 — verbatim. No form, no rate enquiry.
+    // Blueprint §9 - verbatim. No form, no rate enquiry.
     headline: "Open to production and content leadership roles.",
   },
 
-  /** Blueprint §1 block 5 — tools teaser line, ≤140 chars. DRAFT. */
+  /** Blueprint §1 block 5 - tools teaser line, ≤140 chars. DRAFT. */
   toolsTeaser:
-    "Eleven tools run under every IP I produce — AI for speed in the pipeline, never in place of the craft.",
+    "Eleven tools run under every IP I produce. AI for speed in the pipeline, never in place of the craft.",
 } as const;

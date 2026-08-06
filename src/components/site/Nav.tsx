@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * NAV — minimal page chrome, no competing top bar over the footage.
+ * NAV - minimal page chrome, no competing top bar over the footage.
  *
  * Two quiet fixed pieces at z var(--z-chrome):
  *   1) a tiny top-left CORNER MARK (right of the timecode spine, in title-safe)
- *      — name + role, links to #top.
+ *      - name + role, links to #top.
  *   2) a mono "Menu" button on the top-right, dropped one row BELOW the global
  *      ON-AIR TallyTag (which owns top-5/sm:top-6 on the right) so the two never
  *      collide. It opens a full-screen overlay SHEET.
@@ -16,7 +16,7 @@
  * Reduced-motion safe (renders instantly, no transition); otherwise a HELD
  * ease open/close. Focus returns to the Menu button on close.
  *
- * Tally red is NOT used here — it stays owned by the global signature.
+ * Tally red is NOT used here - it stays owned by the global signature.
  */
 
 import Link from "next/link";
@@ -98,16 +98,16 @@ export function Nav() {
 
   return (
     <>
-      {/* ── 1 · corner mark — quiet identity, links home (blueprint global) ── */}
+      {/* ── 1 · corner mark - quiet identity, links home (blueprint global) ── */}
       <Link
         href="/"
         className="group fixed -my-2 flex flex-col py-2 leading-none"
         style={{
           zIndex: "var(--z-chrome)",
           top: "max(1.25rem, env(safe-area-inset-top))",
-          left: "max(var(--safe-x), calc(var(--spine-w) + 0.75rem), env(safe-area-inset-left))",
+          left: "max(var(--safe-x), env(safe-area-inset-left))",
         }}
-        aria-label={`${site.name} ${site.role} — home`}
+        aria-label={`${site.name} ${site.role} · home`}
       >
         <span className="font-display text-[0.95rem] tracking-tight text-ink transition-opacity duration-100 group-hover:opacity-70">
           {site.name}
@@ -115,7 +115,7 @@ export function Nav() {
         <span className="slate-label mt-1 text-[10px]">{site.role}</span>
       </Link>
 
-      {/* ── 2 · menu trigger — dropped below the ON-AIR tag on the right ── */}
+      {/* ── 2 · menu trigger - dropped below the ON-AIR tag on the right ── */}
       <button
         ref={triggerRef}
         type="button"

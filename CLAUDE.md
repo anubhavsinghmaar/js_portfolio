@@ -1,9 +1,9 @@
-# CLAUDE.md — Jahanvi Sharma Portfolio
+# CLAUDE.md - Jahanvi Sharma Portfolio
 
 Guide for working in this codebase.
 
 ## What this is
-A multi-page portfolio for **Jahanvi Sharma — Production Head, 18.5 Creative Solutions**, built to her own layout blueprint (`jahanvi_portfolio_layout.md`). It must make a stranger believe in ten seconds that she produces branded content that earns attention at scale.
+A multi-page portfolio for **Jahanvi Sharma - Production Head, 18.5 Creative Solutions**, built to her own layout blueprint (`jahanvi_portfolio_layout.md`). It must make a stranger believe in ten seconds that she produces branded content that earns attention at scale.
 
 ## Stack
 - **Next.js 16** (App Router) + **TypeScript** + **Tailwind CSS v4**
@@ -11,7 +11,7 @@ A multi-page portfolio for **Jahanvi Sharma — Production Head, 18.5 Creative S
 - Static export: `next.config.ts` sets `output: "export"` → `out/` deploys to Netlify
 - Self-hosted fonts via `next/font` (Clash Display + Supreme from Fontshare, JetBrains Mono via Google)
 
-## Information architecture — "one library, two doors"
+## Information architecture - "one library, two doors"
 Every project is written **once** in `src/data/projects.ts` and tagged with a client and with crafts. Both doors lead to the same project pages.
 
 ```
@@ -25,20 +25,20 @@ Every project is written **once** in `src/data/projects.ts` and tagged with a cl
 /contact/               one line + details, no form
 ```
 
-## The design system — "TALLY / DAYLIGHT"
+## The design system - "TALLY / DAYLIGHT"
 The original dark spec is locked in `DESIGN-SPEC.json`; the palette was **re-graded light** (warm paper, near-black ink, pastel washes) while keeping every other decision. Tokens live in `src/app/globals.css` (`@theme`).
 
-**Hard rules — do not break:**
+**Hard rules - do not break:**
 - **Tally red `#E01E26`** is the ONE signal: the breathing ON-AIR dot (`TallyTag`), the spine playhead (`TimecodeSpine`), hover frame-brackets (`FrameBrackets active`), and the counter-arm (`StatCounter`). Never red as decoration.
-- **Maxx amber `#D99800`** appears exactly once per document — only on JK Maxx Paints project pages (`ProjectLayout`, `isMaxx`).
+- **Maxx amber `#D99800`** appears exactly once per document - only on JK Maxx Paints project pages (`ProjectLayout`, `isMaxx`).
 - **Phosphor green `#0F7B5A`** only in rolling counter digits.
 - **Pastel washes** (`.wash--rose|sage|powder`) stand in for footage that hasn't been supplied. Never a broken image.
-- The **hero and footer bands keep real footage** — text there uses `--on-footage`, not the page ink.
+- The **hero and footer bands keep real footage** - text there uses `--on-footage`, not the page ink.
 - Fonts by role: `font-display` (Clash) = announcements only; `font-body` (Supreme) = reading; `font-mono` (JetBrains) = numbers/metadata. No serif, no Inter.
 - Radius: footage frames `0`, panels `rounded-[4px]`, buttons `rounded-[2px]`. Never 16px bento.
 - Two eases only: HELD `cubic-bezier(0.16,1,0.3,1)` (reveals), CUT `cubic-bezier(0.4,0,1,1)` (state flips).
-- **Reduced motion is complete** — every motion system gates on `useReducedMotion` and `globals.css` has a blanket reduce rule.
-- Base element styles go **inside `@layer base`** (see `globals.css`) — unlayered CSS silently beats Tailwind utilities.
+- **Reduced motion is complete** - every motion system gates on `useReducedMotion` and `globals.css` has a blanket reduce rule.
+- Base element styles go **inside `@layer base`** (see `globals.css`) - unlayered CSS silently beats Tailwind utilities.
 
 ## Layout of the code
 ```
@@ -62,12 +62,12 @@ All copy lives in `src/data/*`, sourced from her blueprint, her resume, and the 
 
 ## How to…
 - **Add/edit copy:** edit the relevant file in `src/data/`.
-- **Add a project:** append a `WorkItem` to `src/data/projects.ts` — it auto-appears on its client hub, every craft page it's tagged with, the all-work list, the sitemap, and the "next project" loop.
+- **Add a project:** append a `WorkItem` to `src/data/projects.ts` - it auto-appears on its client hub, every craft page it's tagged with, the all-work list, the sitemap, and the "next project" loop.
 - **Add a craft/client:** append to `src/data/crafts.ts` / `clients.ts` (routes generate themselves).
 - **The signature (tally):** `src/lib/tally-context.tsx` is the single source of truth; `StatCounter` arms/disarms it.
 
 ## Commands
-- `npm run dev` — dev server (localhost:3000)
-- `npm run build` — production static export → `out/`
-- `npm run typecheck` — `tsc --noEmit`
-- `npm run lint` — ESLint
+- `npm run dev` - dev server (localhost:3000)
+- `npm run build` - production static export → `out/`
+- `npm run typecheck` - `tsc --noEmit`
+- `npm run lint` - ESLint

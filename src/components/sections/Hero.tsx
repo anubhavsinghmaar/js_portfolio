@@ -10,7 +10,7 @@ import { FrameBrackets } from "@/components/ui/layout";
 
 const HELD = [0.16, 1, 0.3, 1] as const;
 
-// Hero showreel — muted, looping background (blueprint §1: 15–30s, muted,
+// Hero showreel - muted, looping background (blueprint §1: 15–30s, muted,
 // 16:9, static still as fallback). WebM first for Chromium/Android; MP4
 // (faststart) is the universal iOS/Safari fallback; the poster paints
 // instantly while the clip streams in.
@@ -43,7 +43,7 @@ function ClipLine({
   );
 }
 
-/** The single kinetic typographic moment — "watched." thickens 480 → 680. */
+/** The single kinetic typographic moment - "watched." thickens 480 → 680. */
 function WatchedWord({ reduced }: { reduced: boolean }) {
   if (reduced) return <span style={{ fontWeight: 680 }}>watched.</span>;
   return (
@@ -121,9 +121,9 @@ function HeroMedia({ reduced }: { reduced: boolean }) {
 }
 
 /**
- * Blueprint §1 block 1 — full-width hero. Video behind; name as H1, one
+ * Blueprint §1 block 1 - full-width hero. Video behind; name as H1, one
  * positioning line (≤90 chars), a role chip, and two buttons over it. The
- * footage stays true (filmic) while the rest of the page lifts to daylight —
+ * footage stays true (filmic) while the rest of the page lifts to daylight -
  * hero copy sits on --on-footage with a legibility scrim.
  */
 export function Hero() {
@@ -137,7 +137,7 @@ export function Hero() {
     >
       <HeroMedia reduced={reduced} />
 
-      {/* letterbox bars — paper, so the frame reads as a graded insert */}
+      {/* letterbox bars - paper, so the frame reads as a graded insert */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 bg-bg"
@@ -226,7 +226,7 @@ export function Hero() {
         <motion.div
           data-reveal
           className="mt-9 flex flex-wrap items-center gap-4"
-          // buttons carry their own surfaces — no inherited text shadow
+          // buttons carry their own surfaces - no inherited text shadow
           style={{ textShadow: "none" }}
           initial={reduced ? false : { opacity: 0, y: 14 }}
           animate={reduced ? undefined : { opacity: 1, y: 0 }}
@@ -248,7 +248,7 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* quiet scroll cue — desktop/fine-pointer only */}
+      {/* quiet scroll cue - desktop/fine-pointer only */}
       {!reduced ? (
         <motion.div
           aria-hidden="true"

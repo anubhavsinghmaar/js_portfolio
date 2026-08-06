@@ -39,12 +39,11 @@ export function ProjectCard({
       className={cn("group relative block focus-visible:outline-none", className)}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      data-cursor="play"
-      aria-label={`${project.title} — ${client?.name}. ${line ?? project.hook} Open ${
+      aria-label={`${project.title} · ${client?.name}. ${line ?? project.hook} Open ${
         project.kind === "hub-only" ? "client page" : "project"
       }.`}
     >
-      {/* cover frame (decorative for AT — the link's aria-label names it) */}
+      {/* cover frame (decorative for AT - the link's aria-label names it) */}
       <div
         aria-hidden="true"
         className="relative w-full overflow-hidden bg-surface ring-1 ring-hairline transition-shadow duration-100 group-hover:shadow-[0_10px_40px_-18px_rgba(30,31,35,0.28)] group-focus-visible:ring-ink"

@@ -11,18 +11,16 @@ const OG_IMAGE = site.meta.ogImage;
 import { TallyProvider } from "@/lib/tally-context";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Grain } from "@/components/site/Grain";
-import { TimecodeSpine } from "@/components/site/TimecodeSpine";
 import { TallyTag } from "@/components/site/TallyTag";
-import { CustomCursor } from "@/components/site/CustomCursor";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.meta.url),
   title: {
     default: site.meta.title,
-    template: "%s — Jahanvi Sharma",
+    template: "%s · Jahanvi Sharma",
   },
   description: site.meta.description,
-  applicationName: "Jahanvi Sharma — Portfolio",
+  applicationName: "Jahanvi Sharma · Portfolio",
   authors: [{ name: site.name }],
   creator: site.name,
   keywords: [
@@ -49,7 +47,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Jahanvi Sharma — Production Head & Branded Content Producer",
+        alt: "Jahanvi Sharma, Production Head and Branded Content Producer",
       },
     ],
   },
@@ -103,26 +101,20 @@ export default function RootLayout({
         </a>
 
         <TallyProvider>
-          {/* legibility scrim behind the fixed top chrome (content area only,
-              so the timecode spine stays crisp) */}
+          {/* legibility scrim behind the fixed top chrome */}
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed right-0 top-0 h-28"
+            className="pointer-events-none fixed inset-x-0 top-0 h-28"
             style={{
-              left: "var(--spine-w)",
               zIndex: 45,
               background:
                 "linear-gradient(to bottom, rgba(246,243,238,.92), rgba(246,243,238,.6) 45%, transparent)",
             }}
           />
           <Grain />
-          <TimecodeSpine />
           <TallyTag />
-          <CustomCursor />
 
-          <SmoothScroll>
-            <div className="spine-offset">{children}</div>
-          </SmoothScroll>
+          <SmoothScroll>{children}</SmoothScroll>
         </TallyProvider>
       </body>
     </html>

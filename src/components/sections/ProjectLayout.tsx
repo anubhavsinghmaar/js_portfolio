@@ -14,7 +14,7 @@ import { FrameFallback, type Wash } from "@/components/ui/FrameFallback";
 const WASHES: Wash[] = ["powder", "rose", "sage"];
 
 /**
- * Blueprint §5 — the project page template. Block sequence: hero → hook →
+ * Blueprint §5 - the project page template. Block sequence: hero → hook →
  * snapshot → the brief → what I did → the work → how it was made → result →
  * credits → next project. Text under 250 words; the videos carry the page
  * (placeholder frames until the §10 link map is supplied).
@@ -28,7 +28,7 @@ export function ProjectLayout({
 }) {
   const [reelOpen, setReelOpen] = useState(false);
   const client = getClient(project.client);
-  // The ONE Maxx-amber moment — a single paint-stripe under the title,
+  // The ONE Maxx-amber moment - a single paint-stripe under the title,
   // only on JK Maxx Paints pages, exactly once per document.
   const isMaxx = project.client === "jk-maxx-paints";
 
@@ -91,7 +91,6 @@ export function ProjectLayout({
           <button
             type="button"
             onClick={() => setReelOpen(true)}
-            data-cursor="play"
             className="group relative block w-full focus-visible:outline-none"
             aria-label={`Play the ${project.title} hero video (to be added)`}
           >
@@ -167,7 +166,7 @@ export function ProjectLayout({
           </ul>
         </section>
 
-        {/* 6 · the work — the largest block on the page */}
+        {/* 6 · the work - the largest block on the page */}
         {project.theWork.length > 0 ? (
           <section className="safe-x border-t border-hairline py-16" aria-label="The work">
             <Eyebrow className="mb-8">The work</Eyebrow>
@@ -186,7 +185,7 @@ export function ProjectLayout({
               ))}
             </div>
             <p className="slate-label mt-5">
-              Embeds from the official channels — links to be supplied
+              Embeds from the official channels · links to be supplied
             </p>
           </section>
         ) : null}
@@ -207,7 +206,7 @@ export function ProjectLayout({
               </ul>
             ) : (
               <p className="slate-label">
-                Process, turnaround, tools — copy to be added
+                Process, turnaround, tools · copy to be added
               </p>
             )}
           </div>
@@ -257,7 +256,6 @@ export function ProjectLayout({
           <Eyebrow className="mb-7">Next project</Eyebrow>
           <Link
             href={`/work/${next.slug}/`}
-            data-cursor="play"
             className="group flex flex-wrap items-end justify-between gap-6"
           >
             <span className="min-w-0">
@@ -278,7 +276,7 @@ export function ProjectLayout({
       <ReelLightbox
         open={reelOpen}
         onClose={() => setReelOpen(false)}
-        title={`${project.title} — hero video`}
+        title={`${project.title} · hero video`}
         src={null}
         poster={null}
       />

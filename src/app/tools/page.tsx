@@ -8,15 +8,15 @@ import { Reveal } from "@/components/ui/reveal";
 export const metadata: Metadata = {
   title: "Tools",
   description:
-    "The eleven tools in Jahanvi Sharma's production pipeline — where AI genuinely speeds scripting, post, and delivery, and exactly where it stops.",
+    "The eleven tools in Jahanvi Sharma's production pipeline: where AI genuinely speeds scripting, post, and delivery, and exactly where it stops.",
   alternates: { canonical: "/tools" },
 };
 
 /**
- * Blueprint §7 — Tools. A 50-word first-person intro, then eleven cards
+ * Blueprint §7 - Tools. A 50-word first-person intro, then eleven cards
  * (3 across on desktop): tool name + one-line role on the front, her verbatim
  * article on expand. <details> keeps it dependency-free and keyboard/AT
- * native. Tool logos are pending assets — styled names until then.
+ * native. Tool logos are pending assets - styled names until then.
  */
 export default function ToolsPage() {
   return (
@@ -42,7 +42,7 @@ export default function ToolsPage() {
                 <details className="group rounded-[4px] border border-hairline bg-surface open:bg-surface">
                   <summary className="flex min-h-[44px] cursor-pointer list-none flex-col gap-2 p-6 [&::-webkit-details-marker]:hidden">
                     <span className="flex items-baseline justify-between gap-4">
-                      {/* TODO: tool logo — styled name until supplied */}
+                      {/* TODO: tool logo - styled name until supplied */}
                       <span className="font-display text-[1.15rem] leading-tight">
                         {tool.name}
                       </span>

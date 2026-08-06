@@ -28,14 +28,14 @@ export async function generateMetadata({
   const client = getClient(slug);
   if (!client) return {};
   return {
-    title: `${client.name} — work`,
+    title: `${client.name} · work`,
     description: client.line,
     alternates: { canonical: `/work/client/${client.slug}` },
   };
 }
 
 /**
- * Blueprint §3 — client hub template. Header (logo pending → styled name,
+ * Blueprint §3 - client hub template. Header (logo pending → styled name,
  * years, one line) → that client's project cards → related-craft chips.
  */
 export default async function ClientHubPage({
@@ -68,7 +68,7 @@ export default async function ClientHubPage({
 
           <div className="mt-8">
             <Eyebrow>Client · {client.years}</Eyebrow>
-            {/* TODO: client logo (1:1, monochrome) — styled name until then */}
+            {/* TODO: client logo (1:1, monochrome) - styled name until then */}
             <h1 className="font-display mt-5 max-w-[16ch] text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.98]">
               <span className="block overflow-hidden pb-[0.08em]">
                 <span className="rise-on-load">{client.name}</span>

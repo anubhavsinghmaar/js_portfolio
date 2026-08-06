@@ -13,11 +13,11 @@ export const projects: WorkItem[] = [
     slug: "xpert-sahab",
     title: "Xpert Sahab",
     client: "jk-super-cement",
-    period: "2025 — Present",
+    period: "2025 to present",
     kind: "page",
     featured: 1,
     roleChips: ["End-to-end production", "Script development", "Post-production"],
-    hook: "Category expertise, turned into content people seek out — 50 lakh+ average views an episode.",
+    hook: "Category expertise, turned into content people seek out. 50 lakh+ average views an episode.",
     crafts: {
       "creative-development":
         "Owned format and content planning from the first idea to a shootable episode plan.",
@@ -26,31 +26,31 @@ export const projects: WorkItem[] = [
       production: "Ran shoot execution for a consistent episode cadence.",
       "post-production": "Managed post and delivery across the series.",
       "content-strategy":
-        "Built an IP people seek out — episodes average 50 lakh+ views.",
+        "Built an IP people seek out. Episodes average 50 lakh+ views.",
     },
     snapshot: [
       {
         value: "50L+",
         label: "average views / episode",
-        aria: "Fifty lakh plus — about five million plus — average views per episode",
+        aria: "Fifty lakh plus, about five million plus, average views per episode",
       },
     ],
     brief:
       "A digital IP that turns category expertise into content people seek out. I drove it end to end, from scripting and content planning through shoot execution and post-production, with episodes averaging fifty lakh-plus views.",
     whatIDid: [
-      "Owned the IP end to end — scripting, content planning, shoot, and post.",
+      "Owned the IP end to end: scripting, content planning, shoot, and post.",
       "Shaped episode formats that turn cement expertise into watchable content.",
       "Ran shoot execution and post for a consistent release cadence.",
     ],
     theWork: [
-      { ratio: "16 / 9", label: "Hero episode — link to be added" },
-      { ratio: "16 / 9", label: "Episode — link to be added" },
-      { ratio: "16 / 9", label: "Episode — link to be added" },
-      { ratio: "16 / 9", label: "Episode — link to be added" },
+      { ratio: "16 / 9", label: "Hero episode · link to be added" },
+      { ratio: "16 / 9", label: "Episode · link to be added" },
+      { ratio: "16 / 9", label: "Episode · link to be added" },
+      { ratio: "16 / 9", label: "Episode · link to be added" },
     ],
     howItWasMade: [],
     results: ["50 lakh+ (5M+) average views per episode."],
-    credits: "Client — JK Super Cement · Agency — 18.5 Creative Solutions",
+    credits: "Client: JK Super Cement · Agency: 18.5 Creative Solutions",
     headline: {
       value: "50L+",
       label: "avg views / episode",
@@ -61,10 +61,10 @@ export const projects: WorkItem[] = [
     slug: "jk-super-podcast",
     title: "JK Super Podcast",
     client: "jk-super-cement",
-    period: "2025 — Present",
+    period: "2025 to present",
     kind: "page",
     roleChips: ["Post-production", "Edit coordination", "Short-form engine"],
-    hook: "A branded podcast that broke out of its category — 80M+ organic views.",
+    hook: "A branded podcast that broke out of its category. 80M+ organic views.",
     crafts: {
       "post-production":
         "Led post, edit coordination, and the short-form engine behind 80M+ views.",
@@ -79,23 +79,23 @@ export const projects: WorkItem[] = [
       },
     ],
     brief:
-      "A branded podcast that broke out of its category. I led post-production, edit coordination, and the short-form engine that turns full episodes into clips built for the feed — helping the property cross 80 million-plus organic views.",
+      "A branded podcast that broke out of its category. I led post-production, edit coordination, and the short-form engine that turns full episodes into clips built for the feed, helping the property cross 80 million-plus organic views.",
     whatIDid: [
       "Led post-production and edit coordination across the series.",
       "Built the short-form engine that cuts full episodes into feed-native clips.",
       "Shaped the release workflow that scaled reach across platforms.",
     ],
     theWork: [
-      { ratio: "16 / 9", label: "Full episode — embed to be added" },
-      { ratio: "9 / 16", label: "Reel — embed to be added" },
-      { ratio: "9 / 16", label: "Reel — embed to be added" },
-      { ratio: "9 / 16", label: "Reel — embed to be added" },
-      { ratio: "9 / 16", label: "Reel — embed to be added" },
-      { ratio: "16 / 9", label: "Promo — embed to be added" },
+      { ratio: "16 / 9", label: "Full episode · embed to be added" },
+      { ratio: "9 / 16", label: "Reel · embed to be added" },
+      { ratio: "9 / 16", label: "Reel · embed to be added" },
+      { ratio: "9 / 16", label: "Reel · embed to be added" },
+      { ratio: "9 / 16", label: "Reel · embed to be added" },
+      { ratio: "16 / 9", label: "Promo · embed to be added" },
     ],
     howItWasMade: [],
     results: ["80M+ organic views across the property."],
-    credits: "Client — JK Super Cement · Agency — 18.5 Creative Solutions",
+    credits: "Client: JK Super Cement · Agency: 18.5 Creative Solutions",
     headline: {
       value: "80M+",
       label: "organic views",
@@ -106,10 +106,10 @@ export const projects: WorkItem[] = [
     slug: "jk-super-lucknow-super-giants",
     title: "JK Super Cement × Lucknow Super Giants",
     client: "jk-super-cement",
-    period: "2025 — Present",
+    period: "2025 to present",
     kind: "page",
     roleChips: ["Digital film", "IPL campaign"],
-    hook: "A digital film with the Lucknow Super Giants — Silver at the JioHotstar Re.Imagine Awards.",
+    hook: "A digital film with the Lucknow Super Giants. Silver at the JioHotstar Re.Imagine Awards.",
     crafts: {
       production:
         "Contributed to the digital film that won Silver at the JioHotstar Re.Imagine Awards.",
@@ -121,12 +121,12 @@ export const projects: WorkItem[] = [
       "Contributed to a digital film campaign pairing JK Super Cement with the Lucknow Super Giants (IPL).",
     ],
     theWork: [
-      { ratio: "16 / 9", label: "The film — embed to be added" },
-      { ratio: "16 / 9", label: "Award still — to be added" },
+      { ratio: "16 / 9", label: "The film · embed to be added" },
+      { ratio: "16 / 9", label: "Award still · to be added" },
     ],
     howItWasMade: [],
-    results: ["Silver — JioHotstar Re.Imagine Awards."],
-    credits: "Client — JK Super Cement · Agency — 18.5 Creative Solutions",
+    results: ["Silver at the JioHotstar Re.Imagine Awards."],
+    credits: "Client: JK Super Cement · Agency: 18.5 Creative Solutions",
     award: "Silver · JioHotstar Re.Imagine Awards",
     headline: null,
   },
@@ -136,11 +136,11 @@ export const projects: WorkItem[] = [
     slug: "shade-shastra",
     title: "Shade Shastra",
     client: "jk-maxx-paints",
-    period: "2025 — Present",
+    period: "2025 to present",
     kind: "page",
     featured: 3,
     roleChips: ["Content development", "Production", "Post"],
-    hook: "An original social IP for JK Maxx Paints — scripted, planned, produced, posted.",
+    hook: "An original social IP for JK Maxx Paints: scripted, planned, produced, posted.",
     crafts: {
       "creative-development":
         "Developed an original social IP for JK Maxx Paints from scratch.",
@@ -159,21 +159,21 @@ export const projects: WorkItem[] = [
       "Led scripting and content planning through production and post.",
     ],
     theWork: [
-      { ratio: "9 / 16", label: "Reel — embed to be added" },
-      { ratio: "9 / 16", label: "Reel — embed to be added" },
-      { ratio: "9 / 16", label: "Reel — embed to be added" },
-      { ratio: "16 / 9", label: "Key visual — to be added" },
+      { ratio: "9 / 16", label: "Reel · embed to be added" },
+      { ratio: "9 / 16", label: "Reel · embed to be added" },
+      { ratio: "9 / 16", label: "Reel · embed to be added" },
+      { ratio: "16 / 9", label: "Key visual · to be added" },
     ],
     howItWasMade: [],
     results: [],
-    credits: "Client — JK Maxx Paints · Agency — 18.5 Creative Solutions",
+    credits: "Client: JK Maxx Paints · Agency: 18.5 Creative Solutions",
     headline: null,
   },
   {
     slug: "jk-maxx-akshay-kumar",
     title: "JK Maxx Paints × Akshay Kumar",
     client: "jk-maxx-paints",
-    period: "2025 — Present",
+    period: "2025 to present",
     kind: "page",
     roleChips: ["Campaign management", "Post-production support"],
     hook: "A flagship paints campaign fronted by Akshay Kumar, carried through to screen.",
@@ -189,10 +189,10 @@ export const projects: WorkItem[] = [
       "Supported campaign management for a celebrity-fronted brand campaign.",
       "Contributed post-production support through to delivery.",
     ],
-    theWork: [{ ratio: "16 / 9", label: "The film — embed to be added" }],
+    theWork: [{ ratio: "16 / 9", label: "The film · embed to be added" }],
     howItWasMade: [],
     results: [],
-    credits: "Client — JK Maxx Paints · Agency — 18.5 Creative Solutions",
+    credits: "Client: JK Maxx Paints · Agency: 18.5 Creative Solutions",
     headline: null,
   },
 
@@ -205,7 +205,7 @@ export const projects: WorkItem[] = [
     kind: "case-study",
     featured: 2,
     roleChips: ["Creator programme", "Product launches", "Content calendars"],
-    hook: "A creator programme built on credibility — ~50 tech creators across three launches.",
+    hook: "A creator programme built on credibility. ~50 tech creators across three launches.",
     crafts: {
       "influencer-marketing":
         "Drove creator campaigns across ~50 tech creators for three product launches.",
@@ -231,7 +231,7 @@ export const projects: WorkItem[] = [
     theWork: [],
     howItWasMade: [],
     results: ["8.6M+ accounts reached in 90 days."],
-    credits: "Client — Numer",
+    credits: "Client: Numer",
     headline: {
       value: "8.6M+",
       label: "reach / 90 days",
@@ -242,15 +242,15 @@ export const projects: WorkItem[] = [
   // ───────────────────── Hub-only entries (no project page) ─────────────────────
   {
     slug: "hoppup-brand-marketing",
-    title: "HoppUp — brand & social",
+    title: "HoppUp: brand & social",
     client: "hoppup",
-    period: "2022 — 2024",
+    period: "2022 to 2024",
     kind: "hub-only",
     roleChips: ["Marketing Lead", "Influencer collabs", "Launch campaigns"],
-    hook: "Built and scaled a consumer-audio brand's social — 8.3M accounts reached in 30 days.",
+    hook: "Built and scaled a consumer-audio brand's social. 8.3M accounts reached in 30 days.",
     crafts: {
       "social-media-brand":
-        "Built and scaled the brand's social properties — 8.3M accounts reached in 30 days.",
+        "Built and scaled the brand's social properties. 8.3M accounts reached in 30 days.",
       "influencer-marketing":
         "Managed creator collaborations to grow visibility and engagement.",
     },
@@ -262,7 +262,7 @@ export const projects: WorkItem[] = [
       },
     ],
     brief:
-      "Led brand marketing for a consumer-audio brand — built and scaled the social properties, ran contests and giveaways, executed paid campaigns, wrote product copy for Flipkart, and directed brand films.",
+      "Led brand marketing for a consumer-audio brand: built and scaled the social properties, ran contests and giveaways, executed paid campaigns, wrote product copy for Flipkart, and directed brand films.",
     whatIDid: [
       "Built and scaled the brand's social properties.",
       "Ran contests, giveaways, and influencer collaborations.",
@@ -271,9 +271,9 @@ export const projects: WorkItem[] = [
       "Directed scripted brand films.",
     ],
     theWork: [
-      { ratio: "16 / 9", label: "Campaign still — to be added" },
-      { ratio: "16 / 9", label: "Campaign still — to be added" },
-      { ratio: "16 / 9", label: "Campaign still — to be added" },
+      { ratio: "16 / 9", label: "Campaign still · to be added" },
+      { ratio: "16 / 9", label: "Campaign still · to be added" },
+      { ratio: "16 / 9", label: "Campaign still · to be added" },
     ],
     howItWasMade: [],
     results: ["8.3M accounts reached in 30 days (Instagram, at the time)."],
@@ -286,9 +286,9 @@ export const projects: WorkItem[] = [
   },
   {
     slug: "vera-events",
-    title: "Vera / CGAPP — events & BD",
+    title: "Vera / CGAPP: events & BD",
     client: "vera-cgapp",
-    period: "2024 — 2025",
+    period: "2024 to 2025",
     kind: "hub-only",
     roleChips: ["Events", "Partnerships", "Business development"],
     hook: "Eco-friendly events and partnership outreach for sustainability-led offerings.",
@@ -300,16 +300,16 @@ export const projects: WorkItem[] = [
     },
     snapshot: [],
     brief:
-      "Business development, events, and marketing for sustainability-focused products — client meetings, partnership outreach (including with Innovate), and on-ground event execution with partner organisations.",
+      "Business development, events, and marketing for sustainability-focused products: client meetings, partnership outreach (including with Innovate), and on-ground event execution with partner organisations.",
     whatIDid: [
       "Ran client meetings, partnership outreach, and BD for sustainability-focused products and events.",
       "Planned and executed eco-friendly events with partner organisations.",
       "Contributed to marketing communication for sustainability offerings.",
     ],
     theWork: [
-      { ratio: "16 / 9", label: "Event photograph — to be added" },
-      { ratio: "16 / 9", label: "Event photograph — to be added" },
-      { ratio: "16 / 9", label: "Event photograph — to be added" },
+      { ratio: "16 / 9", label: "Event photograph · to be added" },
+      { ratio: "16 / 9", label: "Event photograph · to be added" },
+      { ratio: "16 / 9", label: "Event photograph · to be added" },
     ],
     howItWasMade: [],
     results: [],
@@ -318,7 +318,7 @@ export const projects: WorkItem[] = [
   },
   {
     slug: "fashion-tv-internship",
-    title: "Fashion TV India — PR & media",
+    title: "Fashion TV India: PR & media",
     client: "fashion-tv-india",
     period: "During undergraduate studies",
     kind: "hub-only",
@@ -345,10 +345,6 @@ export const projects: WorkItem[] = [
 ];
 
 // ── selectors ──
-
-export const featuredProjects = projects
-  .filter((p) => p.featured)
-  .sort((a, b) => (a.featured ?? 9) - (b.featured ?? 9));
 
 /** Projects with their own page (project pages + the Numer case study). */
 export const pagedProjects = projects.filter((p) => p.kind !== "hub-only");

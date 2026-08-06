@@ -27,15 +27,15 @@ export async function generateMetadata({
   const craft = getCraft(slug);
   if (!craft) return {};
   return {
-    title: `${craft.name} — craft`,
+    title: `${craft.name} · craft`,
     description: craft.line,
     alternates: { canonical: `/work/craft/${craft.slug}` },
   };
 }
 
 /**
- * Blueprint §4 — craft page template. The craft name as H1 with a first-person
- * statement, then a card for every project carrying the tag — each with the
+ * Blueprint §4 - craft page template. The craft name as H1 with a first-person
+ * statement, then a card for every project carrying the tag - each with the
  * one line saying what she did on that project in THIS craft specifically.
  */
 export default async function CraftPage({

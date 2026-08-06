@@ -6,21 +6,21 @@ import { Section, Eyebrow } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
 
 /**
- * Blueprint §1 block 4 — the two doors. A split panel: Browse by Client
- * (six client wordmarks — logos are pending assets, styled names until then)
+ * Blueprint §1 block 4 - the two doors. A split panel: Browse by Client
+ * (six client wordmarks - logos are pending assets, styled names until then)
  * and Browse by Craft (the nine craft names as a plain list). Beneath the
- * panel, one plain link: See all work — nobody has to pick a door.
+ * panel, one plain link: See all work - nobody has to pick a door.
  */
 export function TwoDoors() {
   return (
     <Section id="doors" className="py-20 sm:py-24" aria-label="Browse the work">
       <header className="mb-10">
-        <Eyebrow index="02">One library, two doors</Eyebrow>
+        <Eyebrow index="01">The work · one library, two doors</Eyebrow>
       </header>
 
       <Reveal>
         <div className="grid overflow-hidden rounded-[4px] border border-hairline bg-surface md:grid-cols-2">
-          {/* left — by client */}
+          {/* left - by client */}
           <Link
             href="/work/"
             className="group flex flex-col gap-7 border-b border-hairline p-8 transition-colors duration-100 hover:bg-surface-2 focus-visible:bg-surface-2 md:border-b-0 md:border-r sm:p-10"
@@ -36,7 +36,7 @@ export function TwoDoors() {
                 ↗
               </span>
             </div>
-            {/* TODO: client logo SVGs (1:1, monochrome) — styled names until then */}
+            {/* TODO: client logo SVGs (1:1, monochrome) - styled names until then */}
             <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
               {clients.map((c) => (
                 <li key={c.slug} className="flex items-baseline justify-between gap-3">
@@ -49,7 +49,7 @@ export function TwoDoors() {
             </ul>
           </Link>
 
-          {/* right — by craft */}
+          {/* right - by craft */}
           <Link
             href="/work/#by-craft"
             className="group flex flex-col gap-7 p-8 transition-colors duration-100 hover:bg-surface-2 focus-visible:bg-surface-2 sm:p-10"

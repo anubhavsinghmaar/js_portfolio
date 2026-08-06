@@ -8,7 +8,7 @@ export function cn(...inputs: ClassValue[]) {
 
 /**
  * Format a view/reach count for display.
- * Kept deliberately simple — the site only ever shows the curated metrics
+ * Kept deliberately simple - the site only ever shows the curated metrics
  * from the copy deck, so this is a helper for any derived display, not a
  * source of new numbers.
  */

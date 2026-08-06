@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * ReelLightbox — an accessible, focus-trapped video modal for playing a reel.
+ * ReelLightbox - an accessible, focus-trapped video modal for playing a reel.
  *
  * Controlled (open/onClose). When open it locks page scroll, traps Tab inside
  * the dialog, focuses the Close control, and restores focus to the previously
  * focused element on close. Esc and a backdrop click both close. If no `src`
  * is supplied (TODO media) it shows the on-brand FrameFallback instead of a
  * broken player. Reduced-motion safe: the global CSS blanket disables the
- * fade, and nothing here animates meaning. Red stays reserved — none used.
+ * fade, and nothing here animates meaning. Red stays reserved - none used.
  */
 
 import { useCallback, useEffect, useRef } from "react";

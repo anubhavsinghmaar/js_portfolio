@@ -9,7 +9,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
  * gsap + lenis are dynamically imported INSIDE the effect, so they are
  * code-split out of the initial JS bundle. Touch/coarse-pointer devices
  * (iOS/Android, which use native scrolling) and reduced-motion users never
- * download them at all — keeping mobile payload and LCP lean.
+ * download them at all - keeping mobile payload and LCP lean.
  */
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const reduced = useReducedMotion();

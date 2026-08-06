@@ -28,8 +28,9 @@ export function Section({
   );
 }
 
-/** Mono section label: a hairline tick + optional ordinal + the label.
- *  Deliberately no red — tally red is reserved for the one signal. */
+/** Section marker: a large ordinal beside a bold mono label, over a hairline
+ *  rule. Sized so sections are easy to tell apart while scrolling.
+ *  Deliberately no red - tally red is reserved for the one signal. */
 export function Eyebrow({
   index,
   children,
@@ -40,10 +41,20 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-center gap-3", className)}>
-      <span className="h-px w-6 bg-hairline" aria-hidden="true" />
-      {index ? <span className="slate-label">{index}</span> : null}
-      <span className="slate-label">{children}</span>
+    <div className={cn("w-full border-t border-hairline pt-4", className)}>
+      <div className="flex items-baseline gap-4 sm:gap-5">
+        {index ? (
+          <span
+            className="font-mono shrink-0 text-[clamp(1.5rem,3vw,2.5rem)] font-medium leading-none tabular-nums text-ink"
+            aria-hidden="true"
+          >
+            {index}
+          </span>
+        ) : null}
+        <span className="font-mono text-[clamp(0.9rem,1.4vw,1.15rem)] font-medium uppercase leading-none tracking-[0.14em] text-ink">
+          {children}
+        </span>
+      </div>
     </div>
   );
 }

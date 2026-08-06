@@ -22,7 +22,7 @@ export async function generateMetadata({
   if (!project) return {};
 
   const client = getClient(project.client);
-  const title = `${project.title} — ${client?.name ?? ""}`;
+  const title = `${project.title} · ${client?.name ?? ""}`;
   const description = project.brief;
   const url = `${site.meta.url}/work/${project.slug}`;
 
@@ -33,7 +33,7 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       url,
-      title: `${title} — Jahanvi Sharma`,
+      title: `${title} · Jahanvi Sharma`,
       description,
       images: [
         { url: site.meta.ogImage, width: 1200, height: 630, alt: title },
@@ -41,7 +41,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} — Jahanvi Sharma`,
+      title: `${title} · Jahanvi Sharma`,
       description,
       images: [site.meta.ogImage],
     },

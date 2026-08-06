@@ -1,6 +1,6 @@
 import type { Stat } from "./types";
 
-// Blueprint §1 block 2 — the proof bar. Four blocks, in her order, big figure
+// Blueprint §1 block 2 - the proof bar. Four blocks, in her order, big figure
 // above and one short label below. Only her numbers.
 
 export const proofBar: Stat[] = [
@@ -26,7 +26,7 @@ export const proofBar: Stat[] = [
     to: 50,
     suffix: "L+",
     label: "average views on an IP I run",
-    aria: "Fifty lakh plus — about five million plus — average views on an IP I run",
+    aria: "Fifty lakh plus, about five million plus, average views on an IP I run",
   },
   {
     kind: "highlight",

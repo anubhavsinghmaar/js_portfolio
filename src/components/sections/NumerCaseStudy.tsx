@@ -35,7 +35,7 @@ function Block({
 }
 
 /**
- * Blueprint §6 — the Numer case study, the one long page. Under 500 words of
+ * Blueprint §6 - the Numer case study, the one long page. Under 500 words of
  * text; everything else is embeds (placeholder frames until links + confirmed
  * creator handles arrive). "What I would do differently" is omitted until
  * Jahanvi writes it.
@@ -92,7 +92,7 @@ export function NumerCaseStudy({
             tag="Hero"
             wash="rose"
             play={false}
-            label="Hero product still / strongest creator post — to be added"
+            label="Hero product still / strongest creator post · to be added"
           />
         </div>
 
@@ -148,7 +148,7 @@ export function NumerCaseStudy({
               tag="Graphic"
               wash="sage"
               play={false}
-              label="Device → creator mapping graphic — to be added"
+              label="Device → creator mapping graphic · to be added"
             />
           </div>
         </Block>
@@ -194,7 +194,7 @@ export function NumerCaseStudy({
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="text-[1.02rem] leading-relaxed">
-                  <span className="font-medium">{step.phase}</span> — {step.line}
+                  <span className="font-medium">{step.phase}</span>: {step.line}
                 </span>
               </li>
             ))}
@@ -205,7 +205,7 @@ export function NumerCaseStudy({
               tag="Timeline"
               wash="powder"
               play={false}
-              label="Execution timeline graphic — to be added"
+              label="Execution timeline graphic · to be added"
             />
           </div>
         </Block>
@@ -220,12 +220,12 @@ export function NumerCaseStudy({
                 ratio="9 / 16"
                 tag="Post"
                 wash={WASHES[i % 3]}
-                label="Creator post — to be added"
+                label="Creator post · to be added"
               />
             ))}
           </div>
           <p className="slate-label mt-5">
-            Creator post embeds, 9:16 — links to be supplied
+            Creator post embeds, 9:16 · links to be supplied
           </p>
         </section>
 
@@ -270,7 +270,6 @@ export function NumerCaseStudy({
           <Eyebrow className="mb-7">Next project</Eyebrow>
           <Link
             href={`/work/${next.slug}/`}
-            data-cursor="play"
             className="group flex flex-wrap items-end justify-between gap-6"
           >
             <span className="min-w-0">
