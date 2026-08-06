@@ -95,7 +95,7 @@ function HeroMedia({ reduced }: { reduced: boolean }) {
       <div className="absolute inset-0 overflow-hidden" style={{ background: "#101114" }}>
         <video
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ filter: "saturate(0.85) brightness(0.92)" }}
+          style={{ filter: "saturate(0.95) brightness(0.9)" }}
           autoPlay={!reduced}
           muted
           loop
@@ -149,20 +149,49 @@ export function Hero() {
         style={{ height: "var(--letterbox)", zIndex: 2 }}
       />
 
-      {/* legibility scrim over the footage */}
+      {/* Legibility scrims. The footage is bright, so instead of dimming the
+          whole frame we bed only the copy zone (lower-left): a bottom-up wash
+          plus a left-side wash. The right/top of the frame stays open and
+          bright, which is the point of the daylight grade. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           zIndex: 1,
           background:
-            "linear-gradient(to top, rgba(12,13,16,.88) 0%, rgba(12,13,16,.34) 44%, rgba(12,13,16,.08) 68%, rgba(12,13,16,.42) 100%)",
+            "linear-gradient(to top, rgba(10,11,14,.86) 0%, rgba(10,11,14,.62) 30%, rgba(10,11,14,.30) 58%, rgba(10,11,14,.06) 78%, rgba(10,11,14,0) 92%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          zIndex: 1,
+          background:
+            "linear-gradient(to right, rgba(10,11,14,.70) 0%, rgba(10,11,14,.44) 40%, rgba(10,11,14,.12) 70%, rgba(10,11,14,0) 85%)",
+        }}
+      />
+      {/* a touch of top shade so the fixed chrome keeps its footing */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-40"
+        style={{
+          zIndex: 1,
+          background:
+            "linear-gradient(to bottom, rgba(10,11,14,.34), rgba(10,11,14,0))",
         }}
       />
 
       <div
         className="safe-x relative flex flex-1 flex-col justify-end pb-[calc(var(--letterbox)+3.5rem)] pt-[calc(var(--letterbox)+4rem)] sm:pb-[calc(var(--letterbox)+4.5rem)]"
-        style={{ zIndex: 3, color: "var(--on-footage)" }}
+        style={{
+          zIndex: 3,
+          color: "var(--on-footage)",
+          // The footage moves, so brightness under the copy shifts frame to
+          // frame. A soft shadow keeps the type readable over the brightest
+          // clouds without darkening the whole frame further.
+          textShadow: "0 1px 2px rgba(10,11,14,.34), 0 2px 18px rgba(10,11,14,.4)",
+        }}
       >
         {/* role chip */}
         <motion.p
@@ -197,6 +226,8 @@ export function Hero() {
         <motion.div
           data-reveal
           className="mt-9 flex flex-wrap items-center gap-4"
+          // buttons carry their own surfaces — no inherited text shadow
+          style={{ textShadow: "none" }}
           initial={reduced ? false : { opacity: 0, y: 14 }}
           animate={reduced ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: HELD, delay: 0.7 }}

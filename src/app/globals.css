@@ -55,9 +55,12 @@
   --z-spine: 40;
   --z-chrome: 50;
   --z-grain: 60;
-  --z-cursor: 70;
   --z-lightbox: 80;
   --z-intro: 90;
+  /* The custom cursor replaces the native pointer (html.cursor-none), so it
+     must sit above EVERYTHING — including the menu sheet and the intro —
+     or the user is left with no visible pointer over those surfaces. */
+  --z-cursor: 100;
 }
 
 @media (max-width: 767px) {
