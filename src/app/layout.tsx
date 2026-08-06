@@ -72,8 +72,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0c0e",
-  colorScheme: "dark",
+  themeColor: "#f6f3ee",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   // Paint under the notch / Dynamic Island and enable env(safe-area-inset-*).
@@ -112,7 +112,7 @@ export default function RootLayout({
               left: "var(--spine-w)",
               zIndex: 45,
               background:
-                "linear-gradient(to bottom, rgba(11,12,14,.9), rgba(11,12,14,.55) 45%, transparent)",
+                "linear-gradient(to bottom, rgba(246,243,238,.92), rgba(246,243,238,.6) 45%, transparent)",
             }}
           />
           <Grain />

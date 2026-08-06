@@ -5,6 +5,8 @@ import type { NextConfig } from "next";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const nextConfig: NextConfig = {
+  // Pin the workspace root (a stray lockfile in the home dir confuses inference).
+  turbopack: { root: __dirname },
   // Fully static, deployable to any host (Netlify, Vercel, GitHub Pages, static).
   output: "export",
   trailingSlash: true,

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { work, getCaseStudy, getNextCaseStudy } from "@/data/work";
+import { pagedProjects, getProject, getNextProject } from "@/data/projects";
+import { getClient } from "@/data/clients";
 import { site } from "@/data/site";
-import { CaseStudyLayout } from "@/components/sections/CaseStudyLayout";
+import { ProjectLayout } from "@/components/sections/ProjectLayout";
+import { NumerCaseStudy } from "@/components/sections/NumerCaseStudy";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return work.map((w) => ({ slug: w.slug }));
+  return pagedProjects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -16,17 +18,18 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const study = getCaseStudy(slug);
-  if (!study) return {};
+  const project = getProject(slug);
+  if (!project) return {};
 
-  const title = `${study.title} — ${study.client}`;
-  const description = study.overview;
-  const url = `${site.meta.url}/work/${study.slug}`;
+  const client = getClient(project.client);
+  const title = `${project.title} — ${client?.name ?? ""}`;
+  const description = project.brief;
+  const url = `${site.meta.url}/work/${project.slug}`;
 
   return {
     title,
     description,
-    alternates: { canonical: `/work/${study.slug}` },
+    alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       type: "article",
       url,
@@ -45,15 +48,19 @@ export async function generateMetadata({
   };
 }
 
-export default async function CaseStudyPage({
+export default async function ProjectPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const study = getCaseStudy(slug);
-  if (!study) notFound();
+  const project = getProject(slug);
+  if (!project || project.kind === "hub-only") notFound();
 
-  const next = getNextCaseStudy(slug);
-  return <CaseStudyLayout study={study} next={next} />;
+  const next = getNextProject(slug);
+
+  if (project.kind === "case-study") {
+    return <NumerCaseStudy project={project} next={next} />;
+  }
+  return <ProjectLayout project={project} next={next} />;
 }

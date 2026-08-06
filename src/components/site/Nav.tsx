@@ -19,6 +19,7 @@
  * Tally red is NOT used here — it stays owned by the global signature.
  */
 
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { site } from "@/data/site";
@@ -97,22 +98,22 @@ export function Nav() {
 
   return (
     <>
-      {/* ── 1 · corner mark — quiet identity, links home ── */}
-      <a
-        href="#top"
+      {/* ── 1 · corner mark — quiet identity, links home (blueprint global) ── */}
+      <Link
+        href="/"
         className="group fixed -my-2 flex flex-col py-2 leading-none"
         style={{
           zIndex: "var(--z-chrome)",
           top: "max(1.25rem, env(safe-area-inset-top))",
           left: "max(var(--safe-x), calc(var(--spine-w) + 0.75rem), env(safe-area-inset-left))",
         }}
-        aria-label={`${site.name} ${site.role} — back to top`}
+        aria-label={`${site.name} ${site.role} — home`}
       >
         <span className="font-display text-[0.95rem] tracking-tight text-ink transition-opacity duration-100 group-hover:opacity-70">
           {site.name}
         </span>
         <span className="slate-label mt-1 text-[10px]">{site.role}</span>
-      </a>
+      </Link>
 
       {/* ── 2 · menu trigger — dropped below the ON-AIR tag on the right ── */}
       <button
@@ -188,13 +189,13 @@ export function Nav() {
                     <span className="slate-label w-7 shrink-0 text-[11px] tabular-nums opacity-50">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <a
+                    <Link
                       href={item.href}
                       onClick={close}
                       className="font-display text-[clamp(2.5rem,9vw,5rem)] leading-[1.02] text-ink transition-opacity duration-100 hover:opacity-60"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

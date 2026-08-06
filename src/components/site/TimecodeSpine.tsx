@@ -90,7 +90,7 @@ export function TimecodeSpine() {
             <span className="block h-px w-full bg-tally" />
             <span
               className="absolute left-1/2 top-0 h-[6px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-tally"
-              style={{ boxShadow: "0 0 8px rgba(255,45,45,.65)" }}
+              style={{ boxShadow: "0 0 8px rgba(224,30,38,.55)" }}
             />
           </span>
         </div>
