@@ -54,16 +54,23 @@ git push -u origin main
 
 The site ships with tasteful, on-brand placeholders (graded "standby" frames, styled wordmarks) and clearly-labelled `TODO`s. Drop these in to finish it:
 
-1. ~~**Hero showreel**~~ ✅ **Done** — the supplied clip is transcoded to a lean MP4 (2.0 MB, faststart) + VP9 WebM (1.3 MB) + poster (`public/media/`), wired as a muted, looping, `playsInline` autoplay background in `src/components/sections/Hero.tsx`. Swap `HERO_REEL` to replace it. _(A higher-impact montage can replace it any time.)_
-2. **Per-case-study media** — 2–4 stills/thumbnails (and any public video links) for each of: JK Super Podcast, Xpert Sahab, Shade Shastra, Akshay Kumar campaign, LSG film, HoppUp, Number, Together.
-3. **Client / brand logos** — SVG / transparent PNG for JK Super Cement, JK Maxx Paints, Lucknow Super Giants, JioHotstar, HoppUp, Number, Together, Fashion TV India (Flipkart, Innovate optional). Styled names render until then.
-4. **Portrait** — one high-res photo for the About section.
-5. ~~**LinkedIn URL**~~ ✅ **Done** — wired in `src/data/site.ts`.
-6. **Resume PDF** — drop at `public/Jahanvi-Sharma-CV.pdf` (the "Download CV" button points there).
-7. **Award proof / photo** for the JioHotstar Silver, if available.
-8. **Editing tools** she actually uses (Premiere Pro / After Effects / DaVinci / CapCut) — add to `src/data/brands.ts` (`tools`).
-9. **Confirm primary email** is `jahanvis.work@gmail.com` (assumed yes).
-10. **Fashion TV internship dates** — `src/data/experience.ts`.
+Per the blueprint's asset checklist (§11). Items 1–5 unblock the home page.
+
+1. ~~**Showreel cut**~~ ✅ **Done** — transcoded to MP4 (2.0 MB, faststart) + VP9 WebM (1.3 MB) + poster in `public/media/`, wired in `src/components/sections/Hero.tsx` (`HERO_REEL`).
+2. ~~**Portrait photo**~~ ✅ **Done** — `public/media/portrait.jpg` (4:5 crop on About + the home strip).
+3. **Six client logos** (1:1, monochrome) — for the two-doors panel and client hubs. Styled names render until then.
+4. **Three featured cover clips** (or stills) — Xpert Sahab, Numer, Shade Shastra. Pastel standby frames render until then.
+5. ~~**Resume PDF**~~ ✅ **Done** — `public/Jahanvi-Sharma-CV.pdf`.
+6. **All video and post links** (blueprint §10) — hero episode + 3–5 more (Xpert Sahab), full episode + 4–6 reels + promo/teaser (JK Super Podcast), the LSG film + award still, the Akshay Kumar film, 3–4 Shade Shastra reels + key visual, HoppUp campaign stills, Vera / CGAPP event photographs.
+7. **Numer creator handles**, confirmed spellings (Techno Sapien, Lazy Tech + others) and their post links.
+8. **Numer timeline, product mapping and results** — plus the brief's constraint line and the "what I would do differently" close.
+9. **HoppUp campaign names.**
+10. ~~**Freelance client**~~ — dropped from the IA (resume shows `[Client Name]`); say the word to add it back.
+11. **Eleven tool logos** — for the Tools page cards and the home teaser strip.
+12. ~~**LinkedIn URL**~~ ✅ **Done** — wired in `src/data/site.ts`.
+13. **Production URL** — set `site.meta.url` to the Netlify domain so canonical/OG/sitemap are correct.
+
+**Copy still to review:** craft statements (§4), the Tools intro, the home tools-teaser line, and the Numer narrative are **drafts composed from verified facts** — every one is marked `DRAFT` in `src/data/` and is waiting on Jahanvi's own words.
 
 All content (copy + the only permitted metrics) lives in `src/data/`. See `CLAUDE.md` for architecture and the design-system rules.
 

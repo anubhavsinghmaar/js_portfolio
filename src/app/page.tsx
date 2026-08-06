@@ -1,16 +1,16 @@
 import { SiteIntro } from "@/components/site/SiteIntro";
 import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/sections/Hero";
-import { SelectedWork } from "@/components/sections/SelectedWork";
-import { Impact } from "@/components/sections/Impact";
-import { Capabilities } from "@/components/sections/Capabilities";
-import { Experience } from "@/components/sections/Experience";
-import { Brands } from "@/components/sections/Brands";
-import { Tools } from "@/components/sections/Tools";
-import { About } from "@/components/sections/About";
-import { Contact } from "@/components/sections/Contact";
+import { ProofBar } from "@/components/sections/ProofBar";
+import { FeaturedWork } from "@/components/sections/FeaturedWork";
+import { TwoDoors } from "@/components/sections/TwoDoors";
+import { ToolsTeaser } from "@/components/sections/ToolsTeaser";
+import { AboutStrip } from "@/components/sections/AboutStrip";
+import { ContactBlock } from "@/components/sections/ContactBlock";
 import { Footer } from "@/components/sections/Footer";
 
+// Blueprint §1 — home block order: hero → proof bar → featured work →
+// the two doors → tools teaser → about strip → contact.
 export default function Home() {
   return (
     <>
@@ -18,14 +18,12 @@ export default function Home() {
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <SelectedWork />
-        <Impact />
-        <Capabilities />
-        <Experience />
-        <Brands />
-        <Tools />
-        <About />
-        <Contact />
+        <ProofBar />
+        <FeaturedWork />
+        <TwoDoors />
+        <ToolsTeaser />
+        <AboutStrip />
+        <ContactBlock />
       </main>
       <Footer />
     </>

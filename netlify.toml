@@ -27,3 +27,23 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# ── redirects for retired/renamed routes (blueprint restructure) ──
+
+# "Number" adopted the blueprint's spelling "Numer".
+[[redirects]]
+  from = "/work/number/*"
+  to = "/work/numer/"
+  status = 301
+
+# "Together" was dropped from the new IA.
+[[redirects]]
+  from = "/work/together/*"
+  to = "/work/"
+  status = 301
+
+# HoppUp is a client hub now, not a project page.
+[[redirects]]
+  from = "/work/hoppup/*"
+  to = "/work/client/hoppup/"
+  status = 301

@@ -92,9 +92,7 @@ export function StatCounter({
     };
   }, [stat, reduced, arm, disarm]);
 
-  const srText = `${stat.aria ?? stat.display}. ${stat.label}${
-    stat.sub ? ", " + stat.sub : ""
-  }.`;
+  const srText = `${stat.aria ?? stat.display}. ${stat.label}.`;
 
   const digits =
     stat.decimals && stat.decimals > 0
@@ -109,7 +107,7 @@ export function StatCounter({
         <div className="leading-[0.9]">
           {stat.kind === "counter" ? (
             <span
-              className="font-mono font-medium text-[clamp(2.5rem,5vw,4.5rem)] tabular-nums transition-colors duration-500"
+              className="font-mono font-medium text-[clamp(2.25rem,4.5vw,4rem)] tabular-nums transition-colors duration-500"
               style={{ color: rolling ? "var(--color-phosphor)" : "var(--color-ink)" }}
             >
               {stat.prefix}
@@ -119,26 +117,16 @@ export function StatCounter({
           ) : null}
 
           {stat.kind === "highlight" ? (
-            <span className="font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-none">
-              {stat.display}
-            </span>
-          ) : null}
-
-          {stat.kind === "label" ? (
-            <span className="font-mono text-[clamp(1.6rem,3.4vw,2.6rem)] leading-none">
+            <span className="font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-none">
               {stat.display}
             </span>
           ) : null}
         </div>
 
-        <div className="mt-4 flex flex-col gap-1">
-          <span
-            className="text-[1.0625rem] leading-snug"
-            style={{ color: "var(--color-ink)" }}
-          >
+        <div className="mt-3">
+          <span className="text-[0.95rem] leading-snug text-ink-muted">
             {stat.label}
           </span>
-          {stat.sub ? <span className="slate-label">{stat.sub}</span> : null}
         </div>
       </div>
     </div>
